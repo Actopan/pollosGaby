@@ -762,10 +762,159 @@
       .modal-foot .btn { flex: 1; min-height: 46px; }
       .toast { left: 1rem; right: 1rem; text-align: center; bottom: max(1rem, env(safe-area-inset-bottom)); }
     }
+    /* Pantalla de acceso restringido (Firebase Auth) */
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(222, 80, 33, 0.2), transparent 50%),
+        #0F0D0B;
+      overflow-y: auto;
+    }
+    .auth-gate[hidden] { display: none; }
+    .app[hidden] { display: none; }
+    .auth-card {
+      width: min(100%, 420px);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.8rem;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68);
+      display: grid;
+      gap: 1.2rem;
+    }
+    .auth-head {
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: 0.45rem;
+    }
+    .auth-head img {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      object-fit: cover;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      margin-bottom: 0.25rem;
+    }
+    .auth-head h1 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .auth-head p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--cream-muted);
+    }
+    .auth-form { display: grid; gap: 0.9rem; }
+    .pass-wrap { position: relative; }
+    .pass-wrap input { padding-right: 4.8rem; }
+    .pass-toggle {
+      position: absolute;
+      right: 0.45rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--amber-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.5rem;
+    }
+    .auth-error {
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(217, 83, 79, 0.14);
+      border: 1px solid rgba(217, 83, 79, 0.45);
+      color: #F9B2B0;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+    .auth-ok {
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(122, 149, 84, 0.16);
+      border: 1px solid rgba(122, 149, 84, 0.42);
+      color: #CBE2A6;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--cream-muted);
+      padding-top: 0.25rem;
+    }
+    .auth-links button {
+      background: none;
+      border: none;
+      color: var(--amber-light);
+      font-weight: 600;
+      padding: 0;
+      text-decoration: underline;
+    }
+    .auth-links a:hover { color: var(--cream); text-decoration: underline; }
+    .auth-user {
+      font-size: 0.74rem;
+      color: var(--cream-muted);
+      padding: 0 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 600px) {
+      .auth-card { padding: 1.6rem 1.25rem; }
+      .auth-form input { font-size: 16px; min-height: 46px; }
+      .auth-form .btn { min-height: 48px; }
+    }
   </style>
 </head>
 <body>
-  <div class="app">
+  <!-- Pantalla de inicio de sesión (acceso restringido) -->
+  <div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <div class="auth-head">
+        <img src="img/logo-web.jpg" onerror="this.src='logo.jpeg'" alt="Pollos Asados Gaby" />
+        <h1 id="authTitle">Acceso restringido</h1>
+        <p id="authSubtitle">Verificando sesión...</p>
+      </div>
+
+      <div id="authMsg" hidden></div>
+
+      <form class="auth-form" id="authForm" autocomplete="on" hidden>
+        <div class="field">
+          <label for="authEmail">Correo de administrador</label>
+          <input id="authEmail" type="email" autocomplete="username" placeholder="tu-correo@ejemplo.com" required />
+        </div>
+        <div class="field">
+          <label for="authPass">Contraseña</label>
+          <div class="pass-wrap">
+            <input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••" required />
+            <button type="button" class="pass-toggle" id="togglePassBtn">Mostrar</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn" style="width:100%;">Entrar al panel</button>
+      </form>
+
+      <div class="auth-links">
+        <button type="button" id="forgotPassBtn" hidden>¿Olvidaste tu contraseña?</button>
+        <a href="index.html">Volver a la página principal</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="app" id="adminApp" hidden>
     <!-- Sidebar -->
     <aside class="sidebar">
       <div class="brand">
@@ -788,7 +937,9 @@
 
       <div class="sidebar-foot">
         <div class="sync-status"><span class="sync-dot"></span> <span id="syncText">Listo y sincronizado</span></div>
+        <div class="auth-user" id="authUserEmail"></div>
         <a href="index.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width:100%;">Ver página principal</a>
+        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn" style="width:100%;">Cerrar sesión</button>
       </div>
     </aside>
 
@@ -1421,8 +1572,61 @@
         messagingSenderId: "174910359547",
         appId: "1:174910359547:web:2f55e9d2a22cc0037bad5e"
       };
+      /* Opcional: escribe aquí los únicos correos autorizados (en minúsculas).
+         Si se deja vacío [], podrá entrar únicamente el usuario que tú crees en
+         Firebase Console -> Authentication -> Users. */
+      const ALLOWED_ADMIN_EMAILS = [];
+
       let fbDocRef = null;
+      let fbAuth = null;
       let fbReady = false;
+
+      function showAuthMsg(text, isOk = false) {
+        const box = $("#authMsg");
+        if (!box) return;
+        if (!text) { box.hidden = true; box.textContent = ""; return; }
+        box.hidden = false;
+        box.className = isOk ? "auth-ok" : "auth-error";
+        box.textContent = text;
+      }
+
+      function mapAuthError(err) {
+        const code = err && err.code ? err.code : "";
+        if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+          return "Correo o contraseña incorrectos.";
+        }
+        if (code === "auth/invalid-email") return "El formato del correo no es válido.";
+        if (code === "auth/too-many-requests") return "Demasiados intentos fallidos. Espera unos minutos e intenta de nuevo.";
+        if (code === "auth/operation-not-allowed") return "Activa 'Correo electrónico/Contraseña' en Firebase Console → Authentication → Sign-in method.";
+        if (code === "auth/network-request-failed") return "Error de conexión. Revisa tu internet.";
+        if (code === "auth/user-disabled") return "Esta cuenta está deshabilitada.";
+        return "No se pudo iniciar sesión: " + (err && err.message ? err.message : code || "error desconocido");
+      }
+
+      function isAuthorizedEmail(email) {
+        if (!ALLOWED_ADMIN_EMAILS.length) return true;
+        return ALLOWED_ADMIN_EMAILS.map(e => e.toLowerCase()).includes(String(email || "").toLowerCase());
+      }
+
+      function unlockAdminPanel(user) {
+        $("#authGate").hidden = true;
+        $("#adminApp").hidden = false;
+        const userEl = $("#authUserEmail");
+        if (userEl) userEl.textContent = user && user.email ? `Sesión: ${user.email}` : "";
+        showAuthMsg("");
+        renderAll();
+        fillStoreForm();
+        refreshExportCode();
+        pullConfigFromFirebase(false);
+      }
+
+      function lockAdminPanel(subtitle = "Inicia sesión para administrar Pollos Asados Gaby") {
+        $("#adminApp").hidden = true;
+        $("#authGate").hidden = false;
+        $("#authSubtitle").textContent = subtitle;
+        $("#authForm").hidden = false;
+        $("#forgotPassBtn").hidden = false;
+      }
 
       function setFbStatus(shortText, detailText, isError = false) {
         const s = $("#syncText");
@@ -1486,20 +1690,88 @@
       }
 
       function initFirebaseAdmin() {
-        if (typeof firebase === "undefined" || !firebase.initializeApp) {
-          setFbStatus("Solo local", "No se cargó el SDK de Firebase (revisa tu conexión a internet).", true);
+        if (typeof firebase === "undefined" || !firebase.initializeApp || !firebase.auth) {
+          lockAdminPanel("No se pudo cargar el servicio de acceso");
+          showAuthMsg("No se cargó Firebase Authentication. Revisa tu conexión a internet y recarga la página.");
           return;
         }
         try {
           const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
           const db = firebase.firestore(app);
+          fbAuth = firebase.auth(app);
           fbDocRef = db.collection("pollosGaby").doc("config");
           fbReady = true;
-          pullConfigFromFirebase(false);
+
+          fbAuth.onAuthStateChanged(user => {
+            if (user) {
+              if (!isAuthorizedEmail(user.email)) {
+                fbAuth.signOut();
+                lockAdminPanel("Acceso no autorizado");
+                showAuthMsg("Esta cuenta no tiene permiso para administrar el panel.");
+                return;
+              }
+              unlockAdminPanel(user);
+            } else {
+              lockAdminPanel();
+            }
+          });
         } catch (err) {
-          setFbStatus("Solo local", `Error iniciando Firebase: ${err.message || err}`, true);
+          lockAdminPanel("Error de configuración");
+          showAuthMsg(`Error iniciando Firebase: ${err.message || err}`);
         }
       }
+
+      /* Controles del formulario de inicio de sesión */
+      $("#togglePassBtn").addEventListener("click", () => {
+        const inp = $("#authPass");
+        const isPass = inp.type === "password";
+        inp.type = isPass ? "text" : "password";
+        $("#togglePassBtn").textContent = isPass ? "Ocultar" : "Mostrar";
+      });
+
+      $("#authForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!fbAuth) {
+          showAuthMsg("Firebase aún no está listo. Intenta recargar la página.");
+          return;
+        }
+        const email = $("#authEmail").value.trim();
+        const pass = $("#authPass").value;
+        const btn = $("#authSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Verificando...";
+        showAuthMsg("");
+        try {
+          await fbAuth.signInWithEmailAndPassword(email, pass);
+          $("#authPass").value = "";
+        } catch (err) {
+          showAuthMsg(mapAuthError(err));
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Entrar al panel";
+        }
+      });
+
+      $("#forgotPassBtn").addEventListener("click", async () => {
+        if (!fbAuth) return;
+        const email = $("#authEmail").value.trim();
+        if (!email) {
+          showAuthMsg("Escribe primero tu correo en el campo de arriba para enviarte el enlace.");
+          $("#authEmail").focus();
+          return;
+        }
+        try {
+          await fbAuth.sendPasswordResetEmail(email);
+          showAuthMsg("Te enviamos un correo para restablecer tu contraseña (revisa spam).", true);
+        } catch (err) {
+          showAuthMsg(mapAuthError(err));
+        }
+      });
+
+      $("#logoutBtn").addEventListener("click", async () => {
+        if (fbAuth) await fbAuth.signOut();
+        showAuthMsg("Sesión cerrada correctamente.", true);
+      });
 
       function persistConfig(msg = "Cambios guardados y sincronizados") {
         config.updatedAt = new Date().toISOString();
@@ -2136,8 +2408,9 @@
       else window.addEventListener("load", initFirebaseAdmin, { once: true });
     })();
   </script>
-  <!-- Firebase SDK (compat) para guardar paquetes y configuración en Firestore -->
+  <!-- Firebase SDK (compat): Auth + Firestore -->
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </body>
 </html>
