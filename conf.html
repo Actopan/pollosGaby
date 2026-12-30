@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- Archivo NO indexado para buscadores -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>Panel de Configuración | Pollos Asados Gaby</title>
+  <link rel="icon" type="image/jpeg" href="img/logo-web.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Fraunces:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-void: #0E0C0A;
+      --bg-base: #13110E;
+      --bg-sidebar: #171310;
+      --bg-card: #1E1915;
+      --bg-input: #100D0B;
+      --cream: #F3E2BE;
+      --cream-soft: #E4D0A8;
+      --cream-muted: #B6A383;
+      --amber: #D68B3A;
+      --amber-light: #E8A656;
+      --amber-deep: #9F591E;
+      --ember: #DE5021;
+      --herb: #7A9554;
+      --danger: #D9534F;
+      --border: rgba(214, 139, 58, 0.22);
+      --border-strong: rgba(214, 139, 58, 0.45);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-cond: 'Barlow Condensed', sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg-base);
+      color: var(--cream);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(214, 139, 58, 0.45) #110F0D;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #100E0B; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(214, 139, 58, 0.55), rgba(159, 89, 30, 0.55));
+      border-radius: 999px;
+      border: 2px solid #100E0B;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Layout */
+    .app {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 1.35rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.72rem;
+      padding: 0.25rem 0.35rem;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .brand strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      line-height: 1.1;
+    }
+    .brand span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-family: var(--font-cond);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber-light);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .noindex-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: rgba(222, 80, 33, 0.1);
+      border: 1px solid rgba(222, 80, 33, 0.35);
+      color: #F6B29B;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .nav {
+      display: grid;
+      gap: 0.32rem;
+    }
+    .nav button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--cream-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: left;
+      transition: all 0.2s var(--ease);
+    }
+    .nav button:hover {
+      color: var(--cream);
+      background: rgba(214, 139, 58, 0.08);
+    }
+    .nav button.active {
+      background: linear-gradient(135deg, rgba(214, 139, 58, 0.22), rgba(159, 89, 30, 0.16));
+      border-color: var(--border-strong);
+      color: #FFF4DC;
+      font-weight: 700;
+    }
+    .nav .count {
+      font-size: 0.74rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--amber-light);
+      font-weight: 700;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(214,139,58,0.14);
+      display: grid;
+      gap: 0.55rem;
+    }
+    .sync-status {
+      font-size: 0.76rem;
+      color: #B9D48F;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0 0.25rem;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9CC760;
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    .main {
+      padding: clamp(1.25rem, 3vw, 2.3rem) clamp(1rem, 3.5vw, 2.6rem) 4rem;
+      max-width: 1180px;
+      width: 100%;
+    }
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 0;
+      line-height: 1.1;
+    }
+    .page-head p {
+      margin: 0.3rem 0 0;
+      color: var(--cream-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.48rem;
+      padding: 0.66rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.87rem;
+      transition: all 0.2s var(--ease);
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber-light), var(--amber) 60%, var(--amber-deep));
+      color: #16100A;
+      box-shadow: 0 8px 20px rgba(214, 139, 58, 0.24);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-ghost {
+      background: rgba(214, 139, 58, 0.1);
+      border-color: var(--border);
+      color: var(--cream);
+    }
+    .btn-ghost:hover { background: rgba(214, 139, 58, 0.2); border-color: var(--amber); }
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(243, 226, 190, 0.28);
+      color: var(--cream-soft);
+    }
+    .btn-outline:hover { border-color: var(--amber-light); color: var(--cream); }
+    .btn-danger {
+      background: rgba(217, 83, 79, 0.14);
+      border-color: rgba(217, 83, 79, 0.45);
+      color: #F9B2B0;
+    }
+    .btn-danger:hover { background: rgba(217, 83, 79, 0.28); }
+    .btn-sm { padding: 0.44rem 0.85rem; font-size: 0.8rem; }
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--cream-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+    .btn-icon:hover { border-color: var(--amber-light); color: var(--cream); background: rgba(214,139,58,0.16); }
+
+    /* Cards & Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+    }
+    .stat-card span {
+      font-family: var(--font-cond);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .stat-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin-top: 0.2rem;
+      line-height: 1.1;
+    }
+    .stat-card small { color: var(--cream-muted); font-size: 0.8rem; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.45rem;
+    }
+    .card h2, .card h3 {
+      font-family: var(--font-display);
+      margin: 0 0 0.45rem;
+    }
+
+    .callout {
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-md);
+      background: rgba(214, 139, 58, 0.09);
+      border: 1px solid rgba(214, 139, 58, 0.3);
+      font-size: 0.88rem;
+      color: var(--cream-soft);
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      margin-bottom: 1.35rem;
+    }
+
+    /* Package List Cards */
+    .pkg-list {
+      display: grid;
+      gap: 1rem;
+    }
+    .pkg-row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr) auto;
+      gap: 1.15rem;
+      align-items: center;
+      padding: 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .pkg-row:hover { border-color: var(--border-strong); }
+    .pkg-row.inactive { opacity: 0.58; }
+    .pkg-row-img {
+      width: 120px;
+      height: 90px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(214,139,58,0.2);
+      background: #0E0C0A;
+    }
+    .pkg-row-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .pkg-row-title strong {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .chip-amber { background: rgba(232,166,86,0.2); color: var(--amber-light); border: 1px solid rgba(232,166,86,0.35); }
+    .chip-ember { background: rgba(222,80,33,0.22); color: #FFB398; border: 1px solid rgba(222,80,33,0.45); }
+    .chip-herb { background: rgba(122,149,84,0.2); color: #CBE2A6; border: 1px solid rgba(122,149,84,0.42); }
+    .chip-dark { background: rgba(255,255,255,0.06); color: var(--cream-muted); }
+
+    .pkg-row-meta {
+      font-size: 0.84rem;
+      color: var(--cream-muted);
+      margin-top: 0.22rem;
+    }
+    .pkg-row-price {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--amber-light);
+      text-align: right;
+    }
+    .pkg-row-price s {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      color: var(--cream-muted);
+      font-weight: 500;
+    }
+    .pkg-row-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.55rem;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.38rem; justify-content: flex-end; }
+
+    /* Table / Items list */
+    .items-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.15rem;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .pill {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--cream-muted);
+      font-size: 0.81rem;
+      font-weight: 700;
+    }
+    .pill.active {
+      background: rgba(214,139,58,0.22);
+      border-color: var(--amber-light);
+      color: var(--cream);
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0.85rem;
+    }
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .item-card.inactive { opacity: 0.56; }
+    .item-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 0.65rem;
+    }
+    .item-card strong { font-size: 0.98rem; color: var(--cream); }
+    .item-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--amber-light);
+      white-space: nowrap;
+    }
+    .item-card p { margin: 0; font-size: 0.82rem; color: var(--cream-muted); }
+    .item-card-foot {
+      margin-top: auto;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(214,139,58,0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.32rem; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cream-soft);
+    }
+    .field small { font-size: 0.74rem; color: var(--cream-muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.66rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(214, 139, 58, 0.25);
+      background: var(--bg-input);
+      color: var(--cream);
+      font-size: 0.9rem;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--amber-light);
+      box-shadow: 0 0 0 3px rgba(214,139,58,0.14);
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(214,139,58,0.16);
+    }
+    .toggle-row label { font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .toggle-row input[type="checkbox"] {
+      width: 42px;
+      height: 22px;
+      appearance: none;
+      background: #3A322B;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .toggle-row input[type="checkbox"]::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #EAE0CC;
+      transition: transform 0.2s var(--ease);
+    }
+    .toggle-row input[type="checkbox"]:checked { background: var(--herb); }
+    .toggle-row input[type="checkbox"]:checked::after { transform: translateX(20px); }
+
+    /* Included Items Builder inside Package Modal */
+    .builder-group { margin-bottom: 0.95rem; }
+    .builder-group-title {
+      font-family: var(--font-cond);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.42rem;
+    }
+    .builder-list { display: grid; gap: 0.4rem; }
+    .builder-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.65rem;
+      align-items: center;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(214,139,58,0.14);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .builder-row.selected {
+      background: rgba(214, 139, 58, 0.12);
+      border-color: var(--border-strong);
+    }
+    .builder-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--amber); cursor: pointer; }
+    .builder-qty {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .builder-qty input {
+      width: 58px;
+      padding: 0.28rem 0.4rem;
+      text-align: center;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      font-weight: 700;
+    }
+    .value-summary {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(122, 149, 84, 0.12);
+      border: 1px solid rgba(122, 149, 84, 0.38);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+    }
+
+    /* Gallery picker */
+    .gallery-picker {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 0.55rem;
+    }
+    .g-opt {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #0F0D0B;
+      padding: 0;
+      aspect-ratio: 4 / 3;
+    }
+    .g-opt img { width: 100%; height: 100%; object-fit: cover; }
+    .g-opt span {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: rgba(12,10,8,0.8);
+      font-size: 0.64rem;
+      padding: 2px 4px;
+      color: var(--cream);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .g-opt.selected { border-color: var(--amber-light); box-shadow: 0 0 0 2px rgba(232,166,86,0.35); }
+
+    /* Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 6, 5, 0.82);
+      backdrop-filter: blur(7px);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .modal {
+      width: min(100%, 780px);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: #1A1612;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+    .modal.narrow { max-width: 540px; }
+    .modal-head {
+      padding: 1.15rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .modal-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin: 0;
+    }
+    .modal-body {
+      padding: 1.25rem 1.4rem;
+      overflow-y: auto;
+      display: grid;
+      gap: 1.1rem;
+    }
+    .modal-foot {
+      padding: 0.95rem 1.4rem;
+      border-top: 1px solid var(--border);
+      background: #14110E;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    /* Export textarea */
+    .code-box {
+      width: 100%;
+      min-height: 180px;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #0D0B09;
+      color: #E7CFA2;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.78rem;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.4rem;
+      right: 1.4rem;
+      z-index: 200;
+      background: #231C16;
+      border: 1px solid var(--border-strong);
+      color: var(--cream);
+      padding: 0.72rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.28s var(--ease);
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 0.9rem;
+        gap: 0.8rem;
+      }
+      .nav {
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 0.4rem;
+        padding-bottom: 0.15rem;
+      }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav button { width: auto; white-space: nowrap; flex-shrink: 0; min-height: 40px; padding: 0.52rem 0.85rem; }
+      .sidebar-foot { margin-top: 0; padding-top: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; flex-wrap: wrap; }
+      .sidebar-foot .btn { width: auto !important; }
+      .pkg-row { grid-template-columns: 88px minmax(0, 1fr); gap: 0.8rem; }
+      .pkg-row-img { width: 88px; height: 70px; }
+      .pkg-row-actions { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; border-top: 1px solid rgba(214,139,58,0.12); padding-top: 0.65rem; flex-wrap: wrap; gap: 0.55rem; }
+      .pkg-row-price { text-align: left; }
+    }
+    @media (max-width: 600px) {
+      .main { padding: 1rem 0.9rem max(3.5rem, env(safe-area-inset-bottom)); }
+      .page-head { margin-bottom: 1.2rem; padding-bottom: 0.9rem; }
+      .page-head .btn { width: 100%; min-height: 44px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+      .stat-card { padding: 0.9rem; }
+      .stat-card strong { font-size: 1.55rem; }
+      .card { padding: 1.05rem; border-radius: 16px; }
+      .items-grid { grid-template-columns: 1fr; }
+      .field input, .field select, .field textarea { font-size: 16px; min-height: 44px; }
+      .overlay { align-items: flex-end; padding: 0; }
+      .modal { width: 100%; max-height: 94dvh; border-radius: 22px 22px 0 0; border-bottom: none; }
+      .modal-head { padding: 0.95rem 1.05rem; }
+      .modal-body { padding: 1rem 1.05rem; }
+      .modal-foot { padding: 0.85rem 1.05rem max(0.95rem, env(safe-area-inset-bottom)); }
+      .modal-foot .btn { flex: 1; min-height: 46px; }
+      .toast { left: 1rem; right: 1rem; text-align: center; bottom: max(1rem, env(safe-area-inset-bottom)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="img/logo-web.jpg" onerror="this.src='logo.jpeg'" alt="Pollos Asados Gaby" />
+        <div>
+          <strong>Configuración Gaby</strong>
+          <span>Panel privado</span>
+        </div>
+      </div>
+
+      <div class="noindex-pill">No indexado · Solo administración</div>
+
+      <nav class="nav" aria-label="Secciones de configuración">
+        <button type="button" class="active" data-view="dashboard">Resumen</button>
+        <button type="button" data-view="packages">Paquetes <span class="count" id="cntPackages">0</span></button>
+        <button type="button" data-view="items">Qué incluye y extras <span class="count" id="cntItems">0</span></button>
+        <button type="button" data-view="store">Negocio y WhatsApp</button>
+        <button type="button" data-view="publish">Publicar y respaldo</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="sync-status"><span class="sync-dot"></span> <span id="syncText">Listo y sincronizado</span></div>
+        <a href="index.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width:100%;">Ver página principal</a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="page-head">
+          <div>
+            <h1>Resumen del menú</h1>
+            <p>Administra paquetes, guarniciones, salsas, precios y datos de WhatsApp para tu página web.</p>
+          </div>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost" id="dashAddItemBtn">+ Nuevo insumo/extra</button>
+            <button type="button" class="btn btn-primary" id="dashAddPkgBtn">+ Nuevo paquete</button>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div>
+            <strong>¿Cómo funciona la sincronización?</strong> Todo lo que guardas aquí se actualiza al instante en <code>index.html</code> dentro de este mismo navegador. Cuando quieras publicar los cambios para que <strong>todos tus clientes</strong> los vean en internet, ve a <strong>Publicar y respaldo</strong> y descarga <code>config.json</code> (o copia el bloque para pegarlo en <code>index.html</code>).
+          </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="card">
+          <h3 style="font-size:1.3rem;">Accesos rápidos</h3>
+          <p style="color:var(--cream-muted); font-size:0.9rem; margin:0 0 1rem;">Última modificación: <strong id="lastUpdatedLabel" style="color:var(--cream);">—</strong></p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button type="button" class="btn btn-ghost btn-sm" data-goto="packages">Editar paquetes</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-goto="items">Editar guarniciones y salsas</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-goto="store">Cambiar WhatsApp / horario</button>
+            <button type="button" class="btn btn-outline btn-sm" id="quickExportBtn">Descargar config.json</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PACKAGES -->
+      <section class="view" id="view-packages">
+        <div class="page-head">
+          <div>
+            <h1>Paquetes al carbón</h1>
+            <p>Crea, edita, reordena y selecciona exactamente qué lleva cada paquete y en qué cantidad.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="newPkgBtn">+ Crear nuevo paquete</button>
+        </div>
+
+        <div class="pkg-list" id="pkgList"></div>
+      </section>
+
+      <!-- ITEMS (BASE PRODUCTS / ACCOMPANIMENTS / EXTRAS) -->
+      <section class="view" id="view-items">
+        <div class="page-head">
+          <div>
+            <h1>Qué incluye y extras</h1>
+            <p>Aquí administras el pollo, guarniciones, salsas, tortillas y bebidas. Se usan dentro de los paquetes y también como extras individuales.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="newItemBtn">+ Nuevo producto / extra</button>
+        </div>
+
+        <div class="items-toolbar">
+          <div class="filter-pills" id="itemCatFilters"></div>
+        </div>
+        <div class="items-grid" id="itemsGrid"></div>
+      </section>
+
+      <!-- STORE SETTINGS -->
+      <section class="view" id="view-store">
+        <div class="page-head">
+          <div>
+            <h1>Negocio y WhatsApp</h1>
+            <p>Configura el teléfono de pedidos, dirección en Actopan, horario, anuncio superior y costos de envío.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="saveStoreBtn">Guardar cambios</button>
+        </div>
+
+        <form id="storeForm" class="card" style="display:grid; gap:1.15rem;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="st_name">Nombre del negocio</label>
+              <input id="st_name" type="text" required />
+            </div>
+            <div class="field">
+              <label for="st_subtitle">Subtítulo</label>
+              <input id="st_subtitle" type="text" />
+            </div>
+            <div class="field full">
+              <label for="st_tagline">Frase principal (Hero)</label>
+              <textarea id="st_tagline" rows="2"></textarea>
+            </div>
+            <div class="field">
+              <label for="st_city">Ciudad / Municipio</label>
+              <input id="st_city" type="text" />
+            </div>
+            <div class="field">
+              <label for="st_prep">Tiempo de asado / preparación</label>
+              <input id="st_prep" type="text" placeholder="Ej. 45 min" />
+            </div>
+            <div class="field full">
+              <label for="st_address">Punto de recolección (sin sucursal)</label>
+              <input id="st_address" type="text" />
+            </div>
+            <div class="field full">
+              <label for="st_addressNote">Nota sobre recolección / cobertura</label>
+              <input id="st_addressNote" type="text" />
+            </div>
+            <div class="field">
+              <label for="st_whatsapp">Número de WhatsApp (con código de país)</label>
+              <input id="st_whatsapp" type="text" placeholder="527721000000" />
+              <small>México: 52 + 10 dígitos, sin espacios ni guiones. <a id="testWaLink" href="#" target="_blank" rel="noopener" style="color:var(--amber-light); text-decoration:underline;">Probar enlace</a></small>
+            </div>
+            <div class="field">
+              <label for="st_phone">Teléfono visible</label>
+              <input id="st_phone" type="text" placeholder="772 100 0000" />
+            </div>
+            <div class="field full" style="padding-top:0.5rem; border-top:1px solid var(--border);">
+              <strong style="font-family:var(--font-cond); letter-spacing:0.14em; text-transform:uppercase; color:var(--amber-light); font-size:0.86rem;">Horario de domingo, entre semana y cintillo superior</strong>
+            </div>
+            <div class="field">
+              <label for="st_schedMode">Modo del cintillo y pedidos</label>
+              <select id="st_schedMode">
+                <option value="auto">Automático (detecta si hoy es domingo)</option>
+                <option value="sunday">Forzar modo Domingo</option>
+                <option value="weekday">Forzar modo Entre semana (solo pedido)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="st_hoursClosed">Nota entre semana / horario</label>
+              <input id="st_hoursClosed" type="text" placeholder="Entre semana: solo pedidos con recolección..." />
+            </div>
+            <div class="field">
+              <label for="st_sunStart">Hora que prenden el carbón (Domingo)</label>
+              <input id="st_sunStart" type="time" />
+              <small>Ej. 11:30 → se muestra como 11:30 AM</small>
+            </div>
+            <div class="field">
+              <label for="st_sunEnd">Hora de cierre (Domingo)</label>
+              <input id="st_sunEnd" type="time" />
+              <small>Ej. 20:00 → se muestra como 8:00 PM</small>
+            </div>
+            <div class="field full">
+              <label for="st_sunTpl">Texto del cintillo en DOMINGO</label>
+              <input id="st_sunTpl" type="text" />
+              <small>Variables disponibles: <code>{inicio}</code>, <code>{fin}</code>, <code>{tiempo}</code></small>
+            </div>
+            <div class="field full">
+              <label for="st_weekTpl">Texto del cintillo ENTRE SEMANA (Lun–Sáb)</label>
+              <input id="st_weekTpl" type="text" />
+              <small>Variables disponibles: <code>{inicio}</code>, <code>{fin}</code>, <code>{tiempo}</code></small>
+            </div>
+            <div class="field full" id="bannerPreviewBox" style="padding:0.85rem 1rem; border-radius:var(--radius-sm); background:rgba(214,139,58,0.08); border:1px solid rgba(214,139,58,0.28); font-size:0.84rem; display:grid; gap:0.45rem;"></div>
+            <div class="field">
+              <label for="st_deliveryFee">Costo de envío ($)</label>
+              <input id="st_deliveryFee" type="number" min="0" step="1" />
+            </div>
+            <div class="field">
+              <label for="st_freeMin">Envío gratis desde ($)</label>
+              <input id="st_freeMin" type="number" min="0" step="1" />
+              <small>Pon 0 si no deseas aplicar envío gratis.</small>
+            </div>
+            <div class="field full">
+              <label for="st_deliveryNote">Texto del servicio de entrega</label>
+              <input id="st_deliveryNote" type="text" />
+            </div>
+            <div class="field">
+              <label for="st_currency">Símbolo de moneda</label>
+              <input id="st_currency" type="text" maxlength="4" />
+            </div>
+            <div class="field">
+              <label for="st_maps">Enlace Google Maps</label>
+              <input id="st_maps" type="url" placeholder="https://maps.google.com/..." />
+            </div>
+            <div class="field">
+              <label for="st_fb">Facebook (opcional)</label>
+              <input id="st_fb" type="url" placeholder="https://facebook.com/..." />
+            </div>
+            <div class="field">
+              <label for="st_ig">Instagram (opcional)</label>
+              <input id="st_ig" type="url" placeholder="https://instagram.com/..." />
+            </div>
+            <div class="field full">
+              <label for="st_orderFooter">Mensaje final al enviar pedido por WhatsApp</label>
+              <input id="st_orderFooter" type="text" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="toggle-row">
+              <label for="st_showAnnounce">Mostrar cintillo superior de anuncio</label>
+              <input id="st_showAnnounce" type="checkbox" />
+            </div>
+            <div class="toggle-row">
+              <label for="st_weekdayPickup">Entre semana: solo recolección en punto de entrega</label>
+              <input id="st_weekdayPickup" type="checkbox" />
+            </div>
+            <div class="toggle-row">
+              <label for="st_allowOrders">Habilitar carrito y pedidos en la web</label>
+              <input id="st_allowOrders" type="checkbox" />
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- PUBLISH & BACKUP -->
+      <section class="view" id="view-publish">
+        <div class="page-head">
+          <div>
+            <h1>Publicar y respaldo</h1>
+            <p>Descarga tu configuración en JSON, impórtala en otro equipo o copia el código para dejarla fija en <code>index.html</code>.</p>
+          </div>
+        </div>
+
+        <div style="display:grid; gap:1.15rem;">
+          <div class="card" style="border-color:rgba(122,149,84,0.45);">
+            <h3>Base de datos en la nube (Firebase)</h3>
+            <p style="color:var(--cream-muted); font-size:0.9rem; margin:0 0 0.75rem;">
+              Proyecto conectado: <strong style="color:var(--cream);">pollosgaby2027</strong> · Colección <code>pollosGaby/config</code>. Cada cambio que guardas se publica automáticamente en <code>index.html</code> para todos tus clientes.
+            </p>
+            <p id="fbStatusDetail" style="font-size:0.84rem; color:var(--amber-light); margin:0 0 0.9rem;">Conectando con Firebase...</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+              <button type="button" class="btn btn-primary btn-sm" id="fbPushNowBtn">Subir cambios a Firebase</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="fbPullNowBtn">Recargar desde Firebase</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>1. Exportar / Importar archivo <code>config.json</code></h3>
+            <p style="color:var(--cream-muted); font-size:0.9rem; margin:0 0 1rem;">
+              Si subes <code>config.json</code> en la misma carpeta que <code>index.html</code> en tu servidor o hosting, cualquier visitante verá automáticamente tus paquetes actualizados.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+              <button type="button" class="btn btn-primary" id="exportJsonBtn">Descargar config.json</button>
+              <label class="btn btn-ghost" style="cursor:pointer;">
+                Importar config.json
+                <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Copiar bloque <code>DEFAULT_CONFIG</code> para <code>index.html</code></h3>
+            <p style="color:var(--cream-muted); font-size:0.9rem; margin:0 0 0.85rem;">
+              Ideal si abres los archivos localmente o quieres dejar los cambios grabados permanentemente dentro de <code>index.html</code>.
+            </p>
+            <textarea class="code-box" id="exportCodeBox" readonly></textarea>
+            <div style="margin-top:0.75rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" id="copyCodeBtn">Copiar bloque</button>
+              <button type="button" class="btn btn-outline btn-sm" id="refreshCodeBtn">Actualizar vista</button>
+            </div>
+          </div>
+
+          <div class="card" style="border-color:rgba(217,83,79,0.38);">
+            <h3 style="color:#F9B2B0;">Restaurar configuración de fábrica</h3>
+            <p style="color:var(--cream-muted); font-size:0.9rem; margin:0 0 1rem;">
+              Borra los cambios guardados en este navegador y vuelve a los paquetes iniciales de Pollos Asados Gaby.
+            </p>
+            <button type="button" class="btn btn-danger btn-sm" id="resetFactoryBtn">Restaurar valores iniciales</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: PACKAGE EDITOR -->
+  <div class="overlay" id="pkgModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="pkgModalTitle">Nuevo paquete</h2>
+        <button type="button" class="btn-icon" id="closePkgModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="pk_name">Nombre del paquete *</label>
+            <input id="pk_name" type="text" placeholder="Ej. Paquete Familiar Actopan" required />
+          </div>
+          <div class="field">
+            <label for="pk_cat">Categoría</label>
+            <input id="pk_cat" type="text" list="pkgCatSuggestions" placeholder="Clásicos, Familiares, Individual, Eventos..." />
+            <datalist id="pkgCatSuggestions">
+              <option value="Individual"></option>
+              <option value="Clásicos"></option>
+              <option value="Familiares"></option>
+              <option value="Eventos"></option>
+              <option value="Promociones"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="pk_price">Precio de venta ($)*</label>
+            <input id="pk_price" type="number" min="0" step="1" />
+          </div>
+          <div class="field">
+            <label for="pk_compare">Precio tachado / normal ($)</label>
+            <input id="pk_compare" type="number" min="0" step="1" />
+            <small>Opcional. Si es mayor al precio de venta, muestra “Ahorras $X”.</small>
+          </div>
+          <div class="field">
+            <label for="pk_servings">¿Para cuántas personas?</label>
+            <input id="pk_servings" type="text" placeholder="Ej. 4–5 personas" />
+          </div>
+          <div class="field">
+            <label for="pk_badge">Etiqueta destacada</label>
+            <input id="pk_badge" type="text" placeholder="Ej. Más vendido, Nuevo, Súper ahorro" />
+          </div>
+          <div class="field full">
+            <label for="pk_desc">Descripción apetitosa</label>
+            <textarea id="pk_desc" rows="2" placeholder="Describe qué hace irresistible a este paquete..."></textarea>
+          </div>
+          <div class="field full">
+            <label for="pk_notes">Nota adicional (opcional)</label>
+            <input id="pk_notes" type="text" placeholder="Ej. Pide tu cebolla cambray o cebolla asada bien doradita." />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="toggle-row">
+            <label for="pk_active">Visible en la página principal</label>
+            <input id="pk_active" type="checkbox" checked />
+          </div>
+          <div class="toggle-row">
+            <label for="pk_featured">Paquete destacado (borde dorado)</label>
+            <input id="pk_featured" type="checkbox" />
+          </div>
+        </div>
+
+        <!-- Image Picker -->
+        <div>
+          <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--cream-soft); margin-bottom:0.45rem;">Imagen del paquete</label>
+          <div class="gallery-picker" id="pkgGalleryPicker"></div>
+          <div style="display:flex; gap:0.6rem; margin-top:0.65rem; flex-wrap:wrap; align-items:center;">
+            <input id="pk_image" type="text" placeholder="img/pollo-entero.jpg o URL de imagen" style="flex:1; min-width:200px; padding:0.55rem 0.78rem; border-radius:9px; border:1px solid var(--border); background:var(--bg-input); font-size:0.85rem;" />
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              Subir foto
+              <input type="file" id="pk_imageUpload" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <!-- Included Items Builder -->
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem; flex-wrap:wrap; gap:0.5rem;">
+            <label style="font-size:0.86rem; font-weight:800; color:var(--amber-light);">¿Qué lleva este paquete?</label>
+            <small style="color:var(--cream-muted);">Marca los productos y ajusta su cantidad.</small>
+          </div>
+          <div id="pkgBuilderContainer"></div>
+          <div class="value-summary" id="pkgValueSummary"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" id="cancelPkgModal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="savePkgBtn">Guardar paquete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ITEM EDITOR -->
+  <div class="overlay" id="itemModal" aria-hidden="true">
+    <div class="modal narrow" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="itemModalTitle">Nuevo producto / extra</h2>
+        <button type="button" class="btn-icon" id="closeItemModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="it_name">Nombre *</label>
+            <input id="it_name" type="text" placeholder="Ej. Guacamole artesanal" />
+          </div>
+          <div class="field">
+            <label for="it_cat">Categoría</label>
+            <select id="it_cat">
+              <option value="pollo">Pollo</option>
+              <option value="guarnicion">Guarniciones</option>
+              <option value="salsa">Salsas</option>
+              <option value="complemento">Complementos</option>
+              <option value="bebida">Bebidas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="it_unit">Unidad</label>
+            <input id="it_unit" type="text" placeholder="pza, orden, vaso, litro, docena" />
+          </div>
+          <div class="field full">
+            <label for="it_price">Precio individual como extra ($)</label>
+            <input id="it_price" type="number" min="0" step="1" />
+          </div>
+          <div class="field full">
+            <label for="it_desc">Descripción breve</label>
+            <textarea id="it_desc" rows="2" placeholder="Describe cómo se prepara o qué lo hace especial..."></textarea>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label for="it_sellExtra">Ofrecer también como extra por separado en el menú</label>
+          <input id="it_sellExtra" type="checkbox" checked />
+        </div>
+        <div class="toggle-row">
+          <label for="it_active">Producto activo</label>
+          <input id="it_active" type="checkbox" checked />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" id="cancelItemModal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="saveItemBtn">Guardar producto</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "pollosGabyConfig_v4";
+
+      const CAT_LABELS = {
+        pollo: "Pollo",
+        guarnicion: "Guarniciones",
+        salsa: "Salsas",
+        complemento: "Complementos",
+        bebida: "Bebidas"
+      };
+
+      const DEFAULT_CONFIG = {
+        version: 3,
+        updatedAt: "2026-12-29T18:03:00Z",
+        store: {
+          name: "Pollos Asados Gaby",
+          subtitle: "Pollos Asados al Carbón",
+          tagline: "Brasa viva, receta de casa y el sabor que enamora a Actopan. Pollo marinado 24 horas y doradito al punto sobre carbón de mezquite.",
+          city: "Actopan, Hidalgo",
+          address: "Capilla de la Cruz, Col. Benito Juárez, Actopan, Hidalgo",
+          addressNote: "No contamos con sucursal: domingos envío o recolección; entre semana solo recolección en este punto.",
+          phoneDisplay: "772 100 0000",
+          whatsapp: "527721000000",
+          scheduleMode: "auto",
+          sundayStartTime: "11:30",
+          sundayEndTime: "20:00",
+          sundayAnnouncementTpl: "Hoy prendemos el carbón desde las {inicio}",
+          weekdayAnnouncementTpl: "Hoy encendemos el carbón solo para tu pedido",
+          weekdayPickupOnly: true,
+          hours: "Domingos · 11:30 AM a 8:00 PM",
+          hoursClosed: "Entre semana: solo pedidos con recolección en Capilla de la Cruz, Col. Benito Juárez",
+          deliveryNote: "Domingos: envío a domicilio en Actopan o recolección · Entre semana: solo recolección",
+          currencySymbol: "$",
+          showAnnouncement: true,
+          allowOrders: true,
+          deliveryFee: 25,
+          freeDeliveryMin: 400,
+          minPrepTime: "45 min",
+          instagram: "",
+          facebook: "",
+          mapsUrl: "https://maps.google.com/?q=Capilla+de+la+Cruz+Col+Benito+Juarez+Actopan+Hidalgo",
+          orderFooterNote: "¡Gracias por pedir en Pollos Asados Gaby! Enseguida confirmamos tu pedido (tiempo de asado: 45 min)."
+        },
+        items: [
+          { id: "pollo-entero", name: "Pollo entero al carbón", category: "pollo", unit: "pza", extraPrice: 175, description: "Marinado 24 hrs con cítricos, especias de casa y romero fresco.", sellAsExtra: true, active: true },
+          { id: "medio-pollo", name: "Medio pollo al carbón", category: "pollo", unit: "pza", extraPrice: 95, description: "Mitad jugosa dorada al punto exacto sobre brasa de mezquite.", sellAsExtra: true, active: true },
+          { id: "orden-alitas", name: "Alitas al carbón (6 pzas)", category: "pollo", unit: "orden", extraPrice: 85, description: "Glaseadas con adobo ahumado y toque de limón asado.", sellAsExtra: true, active: true },
+          { id: "arroz-rojo", name: "Arroz rojo casero", category: "guarnicion", unit: "orden", extraPrice: 40, description: "Esponjoso, cocinado en caldo con jitomate tatemado.", sellAsExtra: true, active: true },
+          { id: "cebolla-cambray", name: "Cebolla cambray asada", category: "guarnicion", unit: "orden", extraPrice: 28, description: "Asada directamente al carbón, tierna y con el dulzor justo.", sellAsExtra: true, active: true },
+          { id: "cebolla-asada", name: "Cebolla asada", category: "guarnicion", unit: "orden", extraPrice: 22, description: "Rodajas de cebolla blanca marcadas a la parrilla con sal y limón.", sellAsExtra: true, active: true },
+          { id: "tortillas-mano", name: "Tortillas de maíz calientes", category: "complemento", unit: "docena", extraPrice: 24, description: "Suaves y listas para armar tacos bien servidos.", sellAsExtra: true, active: true },
+          { id: "salsa-roja", name: "Salsa roja tatemada (molcajete)", category: "salsa", unit: "vaso", extraPrice: 18, description: "Jitomate asado y chile de árbol con el picosito sabroso.", sellAsExtra: true, active: true },
+          { id: "refresco-2l", name: "Refresco familiar 2 L", category: "bebida", unit: "botella", extraPrice: 48, description: "Bien frío para acompañar la comida en familia.", sellAsExtra: true, active: true }
+        ],
+        packages: [
+          {
+            id: "paq-personal",
+            name: "Paquete Antojo",
+            category: "Individual",
+            badge: "Para 1–2",
+            servings: "1–2 personas",
+            price: 145,
+            comparePrice: 165,
+            featured: false,
+            active: true,
+            image: "img/alitas-medio.jpg",
+            description: "Ideal cuando el antojo pega fuerte: medio pollo jugoso recién salido de la brasa con sus clásicos irresistibles.",
+            includedItems: [
+              { itemId: "medio-pollo", qty: 1 },
+              { itemId: "arroz-rojo", qty: 1 },
+              { itemId: "cebolla-cambray", qty: 1 },
+              { itemId: "tortillas-mano", qty: 1 },
+              { itemId: "salsa-roja", qty: 1 }
+            ],
+            notes: "Pide tu cebolla cambray o cebolla asada bien doradita al confirmar."
+          },
+          {
+            id: "paq-clasico",
+            name: "Paquete Clásico Gaby",
+            category: "Clásicos",
+            badge: "Más vendido",
+            servings: "3–4 personas",
+            price: 265,
+            comparePrice: 305,
+            featured: true,
+            active: true,
+            image: "img/pollo-entero.jpg",
+            description: "El favorito de Actopan. Un pollo entero dorado al carbón, piel crujiente y sabor profundo de marinado casero.",
+            includedItems: [
+              { itemId: "pollo-entero", qty: 1 },
+              { itemId: "arroz-rojo", qty: 1 },
+              { itemId: "cebolla-cambray", qty: 1 },
+              { itemId: "cebolla-asada", qty: 1 },
+              { itemId: "tortillas-mano", qty: 1 },
+              { itemId: "salsa-roja", qty: 1 }
+            ],
+            notes: "Perfecto para comer delicioso sin prender la estufa."
+          },
+          {
+            id: "paq-brasa-alitas",
+            name: "Paquete Brasa & Alitas",
+            category: "Clásicos",
+            badge: "Recomendado",
+            servings: "4 personas",
+            price: 345,
+            comparePrice: 395,
+            featured: false,
+            active: true,
+            image: "img/alitas-medio.jpg",
+            description: "Nuestro pollo estrella acompañado de alitas al carbón adobadas, cebolla cambray asada y cebolla asada a la parrilla.",
+            includedItems: [
+              { itemId: "pollo-entero", qty: 1 },
+              { itemId: "orden-alitas", qty: 1 },
+              { itemId: "cebolla-cambray", qty: 1 },
+              { itemId: "cebolla-asada", qty: 1 },
+              { itemId: "tortillas-mano", qty: 1 },
+              { itemId: "salsa-roja", qty: 1 }
+            ],
+            notes: "La combinación ganadora para el fin de semana."
+          },
+          {
+            id: "paq-familiar",
+            name: "Paquete Familiar Actopan",
+            category: "Familiares",
+            badge: "Súper ahorro",
+            servings: "6–8 personas",
+            price: 495,
+            comparePrice: 595,
+            featured: true,
+            active: true,
+            image: "img/paquete-familiar.jpg",
+            description: "La mesa llena como se debe en domingo: dos pollos enteros al carbón, arroz rojo caliente, cebollas asadas, tortillas, salsa roja y refresco.",
+            includedItems: [
+              { itemId: "pollo-entero", qty: 2 },
+              { itemId: "arroz-rojo", qty: 1 },
+              { itemId: "cebolla-cambray", qty: 1 },
+              { itemId: "cebolla-asada", qty: 1 },
+              { itemId: "tortillas-mano", qty: 2 },
+              { itemId: "salsa-roja", qty: 2 },
+              { itemId: "refresco-2l", qty: 1 }
+            ],
+            notes: "¡Califica para envío gratis dentro de Actopan!"
+          },
+          {
+            id: "paq-fiesta",
+            name: "Paquete Gran Comilona",
+            category: "Eventos",
+            badge: "Eventos",
+            servings: "10–12 personas",
+            price: 720,
+            comparePrice: 840,
+            featured: false,
+            active: true,
+            image: "img/paquete-familiar.jpg",
+            description: "Pensado para reuniones, cumpleaños y comidas grandes. Tres pollos al carbón con doble ración de complementos.",
+            includedItems: [
+              { itemId: "pollo-entero", qty: 3 },
+              { itemId: "arroz-rojo", qty: 2 },
+              { itemId: "cebolla-cambray", qty: 2 },
+              { itemId: "cebolla-asada", qty: 2 },
+              { itemId: "tortillas-mano", qty: 3 },
+              { itemId: "salsa-roja", qty: 2 },
+              { itemId: "refresco-2l", qty: 2 }
+            ],
+            notes: "Te recomendamos apartarlo con al menos 1 hora de anticipación."
+          }
+        ],
+        imageGallery: [
+          { label: "Pollo entero", url: "img/pollo-entero.jpg" },
+          { label: "Banquete familiar", url: "img/paquete-familiar.jpg" },
+          { label: "Alitas y medio pollo", url: "img/alitas-medio.jpg" },
+          { label: "Salsa roja y arroz", url: "img/salsas-guarniciones.jpg" },
+          { label: "Pollos en parrilla", url: "img/hero-pollo.jpg" }
+        ]
+      };
+
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const clone = o => JSON.parse(JSON.stringify(o));
+      const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+      const slug = s => String(s || "item").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") + "-" + Math.random().toString(36).slice(2,6);
+
+      let config = loadConfig();
+      let itemFilter = "all";
+      let editingPkgId = null;
+      let editingItemId = null;
+      let pkgDraftIncludes = new Map();
+
+      function mergeConfig(raw) {
+        if (!raw || typeof raw !== "object") return clone(DEFAULT_CONFIG);
+        return {
+          version: raw.version || 1,
+          updatedAt: raw.updatedAt || new Date().toISOString(),
+          store: { ...DEFAULT_CONFIG.store, ...(raw.store || {}) },
+          items: Array.isArray(raw.items) ? raw.items : clone(DEFAULT_CONFIG.items),
+          packages: Array.isArray(raw.packages) ? raw.packages : clone(DEFAULT_CONFIG.packages),
+          imageGallery: Array.isArray(raw.imageGallery) ? raw.imageGallery : clone(DEFAULT_CONFIG.imageGallery)
+        };
+      }
+
+      function loadConfig() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) return mergeConfig(JSON.parse(saved));
+        } catch (err) {
+          console.warn(err);
+        }
+        return clone(DEFAULT_CONFIG);
+      }
+
+      /* Firebase Cloud Firestore */
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyDzl5jzZB8yNPuzJsES1qWAfHETu6A_Als",
+        authDomain: "pollosgaby2027.firebaseapp.com",
+        projectId: "pollosgaby2027",
+        storageBucket: "pollosgaby2027.firebasestorage.app",
+        messagingSenderId: "174910359547",
+        appId: "1:174910359547:web:2f55e9d2a22cc0037bad5e"
+      };
+      let fbDocRef = null;
+      let fbReady = false;
+
+      function setFbStatus(shortText, detailText, isError = false) {
+        const s = $("#syncText");
+        if (s) s.textContent = shortText;
+        const d = $("#fbStatusDetail");
+        if (d) {
+          d.textContent = detailText;
+          d.style.color = isError ? "#F9B2B0" : "#CBE2A6";
+        }
+      }
+
+      async function pushConfigToFirebase(silent = false) {
+        if (!fbDocRef) return false;
+        const serialized = JSON.stringify(config);
+        if (serialized.length > 950000) {
+          setFbStatus("Guardado local (muy pesado)", "El documento supera 950 KB (usa fotos más ligeras para subir a Firebase).", true);
+          if (!silent) showToast("Las fotos son muy pesadas para Firebase (máx. ~950 KB)");
+          return false;
+        }
+        try {
+          setFbStatus("Guardando en Firebase...", "Subiendo cambios a la nube...");
+          await fbDocRef.set(JSON.parse(serialized));
+          const hhmm = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+          setFbStatus(`Firebase · ${hhmm}`, `Sincronizado con Firebase a las ${hhmm}.`);
+          if (!silent) showToast("Cambios guardados en Firebase");
+          return true;
+        } catch (err) {
+          console.error("Error al guardar en Firebase:", err);
+          setFbStatus("Solo local (error Firebase)", `No se pudo escribir en Firebase: ${err.message || err}. Revisa las reglas de Firestore.`, true);
+          if (!silent) showToast("Guardado local; error al subir a Firebase");
+          return false;
+        }
+      }
+
+      async function pullConfigFromFirebase(showFeedback = false) {
+        if (!fbDocRef) return false;
+        try {
+          const snap = await fbDocRef.get();
+          if (snap.exists) {
+            const remote = snap.data();
+            if (remote && Array.isArray(remote.packages) && Array.isArray(remote.items)) {
+              config = mergeConfig(remote);
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (_) {}
+              renderAll();
+              fillStoreForm();
+              refreshExportCode();
+              setFbStatus("Conectado a Firebase", "Datos cargados desde Firebase (pollosgaby2027).");
+              if (showFeedback) showToast("Datos recargados desde Firebase");
+              return true;
+            }
+          }
+          setFbStatus("Firebase listo (sin datos)", "Aún no hay datos en Firebase. Pulsa 'Subir cambios a Firebase' o guarda un cambio.");
+          if (showFeedback) showToast("Firebase aún no tiene datos guardados");
+          return false;
+        } catch (err) {
+          console.error("Error al leer Firebase:", err);
+          setFbStatus("Solo local (sin conexión)", `No se pudo leer Firebase: ${err.message || err}`, true);
+          if (showFeedback) showToast("No se pudo conectar a Firebase");
+          return false;
+        }
+      }
+
+      function initFirebaseAdmin() {
+        if (typeof firebase === "undefined" || !firebase.initializeApp) {
+          setFbStatus("Solo local", "No se cargó el SDK de Firebase (revisa tu conexión a internet).", true);
+          return;
+        }
+        try {
+          const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+          const db = firebase.firestore(app);
+          fbDocRef = db.collection("pollosGaby").doc("config");
+          fbReady = true;
+          pullConfigFromFirebase(false);
+        } catch (err) {
+          setFbStatus("Solo local", `Error iniciando Firebase: ${err.message || err}`, true);
+        }
+      }
+
+      function persistConfig(msg = "Cambios guardados y sincronizados") {
+        config.updatedAt = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+          $("#syncText").textContent = `Guardado ${new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}`;
+        } catch (err) {
+          alert("No se pudo guardar en localStorage (quizá subiste una foto muy grande). Intenta una imagen más ligera.");
+          return false;
+        }
+        renderAll();
+        if (msg) showToast(msg);
+        if (fbDocRef) pushConfigToFirebase(true);
+        return true;
+      }
+
+      function money(v) {
+        const sym = config.store.currencySymbol || "$";
+        const n = Number(v) || 0;
+        return `${sym}${n % 1 === 0 ? n.toLocaleString("es-MX") : n.toFixed(2)}`;
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      /* Views Navigation */
+      function switchView(name) {
+        $$(".view").forEach(v => v.classList.toggle("active", v.id === `view-${name}`));
+        $$(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+        if (name === "store") fillStoreForm();
+        if (name === "publish") refreshExportCode();
+      }
+      $$(".nav button").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+      $$("[data-goto]").forEach(b => b.addEventListener("click", () => switchView(b.dataset.goto)));
+
+      /* Render Dashboard */
+      function renderDashboard() {
+        const activePkgs = config.packages.filter(p => p.active !== false);
+        const activeItems = config.items.filter(i => i.active !== false);
+        const avgPrice = activePkgs.length
+          ? Math.round(activePkgs.reduce((s, p) => s + (Number(p.price) || 0), 0) / activePkgs.length)
+          : 0;
+
+        $("#cntPackages").textContent = config.packages.length;
+        $("#cntItems").textContent = config.items.length;
+
+        $("#statsGrid").innerHTML = `
+          <div class="stat-card">
+            <span>Paquetes activos</span>
+            <strong>${activePkgs.length}</strong>
+            <small>de ${config.packages.length} configurados</small>
+          </div>
+          <div class="stat-card">
+            <span>Insumos y extras</span>
+            <strong>${activeItems.length}</strong>
+            <small>${activeItems.filter(i => i.sellAsExtra !== false).length} a la venta sueltos</small>
+          </div>
+          <div class="stat-card">
+            <span>Precio promedio</span>
+            <strong>${money(avgPrice)}</strong>
+            <small>por paquete activo</small>
+          </div>
+          <div class="stat-card">
+            <span>Envío a domicilio</span>
+            <strong>${Number(config.store.deliveryFee) > 0 ? money(config.store.deliveryFee) : "Gratis"}</strong>
+            <small>${Number(config.store.freeDeliveryMin) > 0 ? `Gratis desde ${money(config.store.freeDeliveryMin)}` : "Tarifa fija"}</small>
+          </div>
+        `;
+
+        const d = config.updatedAt ? new Date(config.updatedAt) : null;
+        $("#lastUpdatedLabel").textContent = d && !isNaN(d)
+          ? d.toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" })
+          : "Configuración inicial";
+      }
+
+      /* Render Packages List */
+      function renderPackages() {
+        const list = $("#pkgList");
+        if (!config.packages.length) {
+          list.innerHTML = `<div class="card" style="text-align:center; color:var(--cream-muted);">Aún no hay paquetes. Haz clic en <strong>+ Crear nuevo paquete</strong> para empezar.</div>`;
+          return;
+        }
+        const itemMap = new Map(config.items.map(i => [i.id, i]));
+
+        list.innerHTML = config.packages.map((pkg, idx) => {
+          const validIncludes = (pkg.includedItems || [])
+            .map(e => ({ qty: Number(e.qty) || 1, item: itemMap.get(e.itemId) }))
+            .filter(e => e.item);
+          const summary = validIncludes.map(e => `${e.qty}× ${e.item.name}`).join(" · ");
+
+          return `
+            <div class="pkg-row ${pkg.active === false ? "inactive" : ""}">
+              <img class="pkg-row-img" src="${esc(pkg.image || "img/pollo-entero.jpg")}" alt="${esc(pkg.name)}" onerror="this.src='img/pollo-entero.jpg'" />
+              <div style="min-width:0;">
+                <div class="pkg-row-title">
+                  <strong>${esc(pkg.name)}</strong>
+                  <span class="chip chip-dark">${esc(pkg.category || "Clásicos")}</span>
+                  ${pkg.featured ? `<span class="chip chip-ember">★ Destacado</span>` : ""}
+                  ${pkg.badge ? `<span class="chip chip-amber">${esc(pkg.badge)}</span>` : ""}
+                  ${pkg.active === false ? `<span class="chip chip-dark">Oculto</span>` : `<span class="chip chip-herb">Visible</span>`}
+                </div>
+                <div class="pkg-row-meta">${esc(pkg.servings || "—")} · <strong>${validIncludes.length}</strong> producto${validIncludes.length !== 1 ? "s" : ""} incluidos</div>
+                <div class="pkg-row-meta" style="color:var(--cream-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(summary || "Sin productos asignados")}</div>
+              </div>
+              <div class="pkg-row-actions">
+                <div class="pkg-row-price">
+                  ${Number(pkg.comparePrice) > Number(pkg.price) ? `<s>${money(pkg.comparePrice)}</s>` : ""}
+                  ${money(pkg.price)}
+                </div>
+                <div class="btn-group">
+                  <button type="button" class="btn-icon" title="Subir" data-move-up="${idx}" ${idx === 0 ? "disabled style='opacity:0.35'" : ""}>↑</button>
+                  <button type="button" class="btn-icon" title="Bajar" data-move-dn="${idx}" ${idx === config.packages.length - 1 ? "disabled style='opacity:0.35'" : ""}>↓</button>
+                  <button type="button" class="btn-icon" title="Duplicar" data-dup-pkg="${esc(pkg.id)}">⧉</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-edit-pkg="${esc(pkg.id)}">Editar</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-pkg="${esc(pkg.id)}">Borrar</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        $$("[data-edit-pkg]", list).forEach(b => b.addEventListener("click", () => openPkgModal(b.dataset.editPkg)));
+        $$("[data-dup-pkg]", list).forEach(b => b.addEventListener("click", () => {
+          const orig = config.packages.find(p => p.id === b.dataset.dupPkg);
+          if (!orig) return;
+          const copy = clone(orig);
+          copy.id = slug(orig.name);
+          copy.name = orig.name + " (Copia)";
+          config.packages.push(copy);
+          persistConfig("⧉ Paquete duplicado");
+        }));
+        $$("[data-del-pkg]", list).forEach(b => b.addEventListener("click", () => {
+          const p = config.packages.find(x => x.id === b.dataset.delPkg);
+          if (!p) return;
+          if (confirm(`¿Seguro que deseas eliminar "${p.name}"?`)) {
+            config.packages = config.packages.filter(x => x.id !== p.id);
+            persistConfig("Paquete eliminado");
+          }
+        }));
+        $$("[data-move-up]", list).forEach(b => b.addEventListener("click", () => {
+          const i = Number(b.dataset.moveUp);
+          if (i > 0) {
+            [config.packages[i - 1], config.packages[i]] = [config.packages[i], config.packages[i - 1]];
+            persistConfig("Orden actualizado");
+          }
+        }));
+        $$("[data-move-dn]", list).forEach(b => b.addEventListener("click", () => {
+          const i = Number(b.dataset.moveDn);
+          if (i < config.packages.length - 1) {
+            [config.packages[i + 1], config.packages[i]] = [config.packages[i], config.packages[i + 1]];
+            persistConfig("Orden actualizado");
+          }
+        }));
+      }
+
+      /* Render Items Grid */
+      function renderItems() {
+        const cats = ["all", "pollo", "guarnicion", "salsa", "complemento", "bebida"];
+        $("#itemCatFilters").innerHTML = cats.map(c => `
+          <button type="button" class="pill ${itemFilter === c ? "active" : ""}" data-icat="${c}">
+            ${c === "all" ? "Todos" : CAT_LABELS[c]}
+          </button>
+        `).join("");
+        $$(".pill", $("#itemCatFilters")).forEach(b => b.addEventListener("click", () => {
+          itemFilter = b.dataset.icat; renderItems();
+        }));
+
+        const list = itemFilter === "all" ? config.items : config.items.filter(i => i.category === itemFilter);
+        if (!list.length) {
+          $("#itemsGrid").innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--cream-muted);">No hay productos en esta categoría.</div>`;
+          return;
+        }
+
+        $("#itemsGrid").innerHTML = list.map(it => {
+          const usedIn = config.packages.filter(p => (p.includedItems || []).some(e => e.itemId === it.id)).length;
+          return `
+            <div class="item-card ${it.active === false ? "inactive" : ""}">
+              <div class="item-card-top">
+                <div>
+                  <span class="chip chip-amber" style="margin-bottom:0.35rem;">${esc(CAT_LABELS[it.category] || it.category)}</span>
+                  <strong style="display:block;">${esc(it.name)}</strong>
+                </div>
+                <span class="item-price">${money(it.extraPrice)}</span>
+              </div>
+              <p>${esc(it.description || "Sin descripción")}</p>
+              <div class="item-card-foot">
+                <span style="font-size:0.75rem; color:var(--cream-muted);">
+                  Unidad: <strong>${esc(it.unit || "pza")}</strong> · En ${usedIn} paq.
+                  ${it.sellAsExtra === false ? "· Solo paquete" : ""}
+                </span>
+                <div class="btn-group">
+                  <button type="button" class="btn btn-ghost btn-sm" data-edit-item="${esc(it.id)}">Editar</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-item="${esc(it.id)}">Borrar</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        $$("[data-edit-item]", $("#itemsGrid")).forEach(b => b.addEventListener("click", () => openItemModal(b.dataset.editItem)));
+        $$("[data-del-item]", $("#itemsGrid")).forEach(b => b.addEventListener("click", () => {
+          const it = config.items.find(x => x.id === b.dataset.delItem);
+          if (!it) return;
+          const used = config.packages.filter(p => (p.includedItems || []).some(e => e.itemId === it.id));
+          const warn = used.length
+            ? `\n\nEstá incluido en ${used.length} paquete(s): ${used.map(u => u.name).join(", ")}. También se quitará de esos paquetes.`
+            : "";
+          if (confirm(`¿Eliminar "${it.name}"?${warn}`)) {
+            config.items = config.items.filter(x => x.id !== it.id);
+            config.packages.forEach(p => {
+              p.includedItems = (p.includedItems || []).filter(e => e.itemId !== it.id);
+            });
+            persistConfig("Producto eliminado");
+          }
+        }));
+      }
+
+      function fmtTime12h(hhmm) {
+        if (!hhmm || !/^\d{1,2}:\d{2}$/.test(hhmm)) return hhmm || "";
+        const [hRaw, m] = hhmm.split(":").map(Number);
+        const suffix = hRaw >= 12 ? "PM" : "AM";
+        const h12 = hRaw % 12 || 12;
+        return `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
+      }
+
+      function updateBannerPreview() {
+        const inicio = fmtTime12h($("#st_sunStart").value || "11:30");
+        const fin = fmtTime12h($("#st_sunEnd").value || "20:00");
+        const tiempo = $("#st_prep").value.trim() || "45 min";
+        const apply = t => String(t || "").replace(/\{inicio\}/gi, inicio).replace(/\{fin\}/gi, fin).replace(/\{tiempo\}/gi, tiempo);
+        const sunTxt = apply($("#st_sunTpl").value);
+        const wkTxt = apply($("#st_weekTpl").value);
+        const mode = $("#st_schedMode").value;
+        const activeIsSun = mode === "sunday" ? true : mode === "weekday" ? false : (new Date().getDay() === 0);
+        $("#bannerPreviewBox").innerHTML = `
+          <div><span class="chip ${activeIsSun ? "chip-ember" : "chip-dark"}">${activeIsSun ? "ACTIVO HOY · " : ""}Domingo</span> <span style="margin-left:0.35rem; color:var(--cream);">${esc(sunTxt)}</span></div>
+          <div><span class="chip ${!activeIsSun ? "chip-ember" : "chip-dark"}">${!activeIsSun ? "ACTIVO HOY · " : ""}Entre semana</span> <span style="margin-left:0.35rem; color:var(--cream);">${esc(wkTxt)}</span></div>
+        `;
+      }
+
+      /* Store Form */
+      function fillStoreForm() {
+        const s = config.store;
+        $("#st_name").value = s.name || "";
+        $("#st_subtitle").value = s.subtitle || "";
+        $("#st_tagline").value = s.tagline || "";
+        $("#st_city").value = s.city || "";
+        $("#st_prep").value = s.minPrepTime || "45 min";
+        $("#st_address").value = s.address || "";
+        $("#st_addressNote").value = s.addressNote || "";
+        $("#st_whatsapp").value = s.whatsapp || "";
+        $("#st_phone").value = s.phoneDisplay || "";
+        $("#st_schedMode").value = s.scheduleMode || "auto";
+        $("#st_sunStart").value = s.sundayStartTime || "11:30";
+        $("#st_sunEnd").value = s.sundayEndTime || "20:00";
+        $("#st_sunTpl").value = s.sundayAnnouncementTpl || DEFAULT_CONFIG.store.sundayAnnouncementTpl;
+        $("#st_weekTpl").value = s.weekdayAnnouncementTpl || DEFAULT_CONFIG.store.weekdayAnnouncementTpl;
+        $("#st_hoursClosed").value = s.hoursClosed || "";
+        $("#st_deliveryFee").value = s.deliveryFee ?? 0;
+        $("#st_freeMin").value = s.freeDeliveryMin ?? 0;
+        $("#st_deliveryNote").value = s.deliveryNote || "";
+        $("#st_currency").value = s.currencySymbol || "$";
+        $("#st_maps").value = s.mapsUrl || "";
+        $("#st_fb").value = s.facebook || "";
+        $("#st_ig").value = s.instagram || "";
+        $("#st_orderFooter").value = s.orderFooterNote || "";
+        $("#st_showAnnounce").checked = s.showAnnouncement !== false;
+        $("#st_weekdayPickup").checked = s.weekdayPickupOnly !== false;
+        $("#st_allowOrders").checked = s.allowOrders !== false;
+        updateWaPreview();
+        updateBannerPreview();
+      }
+      ["st_schedMode", "st_sunStart", "st_sunEnd", "st_sunTpl", "st_weekTpl", "st_prep"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateBannerPreview);
+        document.getElementById(id).addEventListener("change", updateBannerPreview);
+      });
+      function updateWaPreview() {
+        const digits = $("#st_whatsapp").value.replace(/\D/g, "");
+        $("#testWaLink").href = digits ? `https://wa.me/${digits}?text=${encodeURIComponent("Prueba de enlace desde configuración")}` : "#";
+      }
+      $("#st_whatsapp").addEventListener("input", updateWaPreview);
+
+      $("#saveStoreBtn").addEventListener("click", () => {
+        const sunStart = $("#st_sunStart").value || "11:30";
+        const sunEnd = $("#st_sunEnd").value || "20:00";
+        config.store = {
+          ...config.store,
+          name: $("#st_name").value.trim() || "Pollos Asados Gaby",
+          subtitle: $("#st_subtitle").value.trim(),
+          tagline: $("#st_tagline").value.trim(),
+          city: $("#st_city").value.trim() || "Actopan, Hidalgo",
+          minPrepTime: $("#st_prep").value.trim() || "45 min",
+          address: $("#st_address").value.trim(),
+          addressNote: $("#st_addressNote").value.trim(),
+          whatsapp: $("#st_whatsapp").value.replace(/\D/g, ""),
+          phoneDisplay: $("#st_phone").value.trim(),
+          scheduleMode: $("#st_schedMode").value,
+          sundayStartTime: sunStart,
+          sundayEndTime: sunEnd,
+          sundayAnnouncementTpl: $("#st_sunTpl").value.trim(),
+          weekdayAnnouncementTpl: $("#st_weekTpl").value.trim(),
+          weekdayPickupOnly: $("#st_weekdayPickup").checked,
+          hours: `Domingos · ${fmtTime12h(sunStart)} a ${fmtTime12h(sunEnd)}`,
+          hoursClosed: $("#st_hoursClosed").value.trim(),
+          deliveryFee: Math.max(0, Number($("#st_deliveryFee").value) || 0),
+          freeDeliveryMin: Math.max(0, Number($("#st_freeMin").value) || 0),
+          deliveryNote: $("#st_deliveryNote").value.trim(),
+          currencySymbol: $("#st_currency").value.trim() || "$",
+          mapsUrl: $("#st_maps").value.trim(),
+          facebook: $("#st_fb").value.trim(),
+          instagram: $("#st_ig").value.trim(),
+          orderFooterNote: $("#st_orderFooter").value.trim(),
+          showAnnouncement: $("#st_showAnnounce").checked,
+          allowOrders: $("#st_allowOrders").checked
+        };
+        persistConfig("✓ Horarios, cintillo y datos actualizados");
+      });
+
+      /* PACKAGE MODAL */
+      function renderGalleryPicker(currentUrl) {
+        const gallery = config.imageGallery || DEFAULT_CONFIG.imageGallery;
+        $("#pkgGalleryPicker").innerHTML = gallery.map(g => `
+          <button type="button" class="g-opt ${g.url === currentUrl ? "selected" : ""}" data-gurl="${esc(g.url)}">
+            <img src="${esc(g.url)}" alt="${esc(g.label)}" />
+            <span>${esc(g.label)}</span>
+          </button>
+        `).join("");
+        $$(".g-opt", $("#pkgGalleryPicker")).forEach(b => b.addEventListener("click", () => {
+          $("#pk_image").value = b.dataset.gurl;
+          renderGalleryPicker(b.dataset.gurl);
+        }));
+      }
+
+      function renderPkgBuilder() {
+        const groups = ["pollo", "guarnicion", "salsa", "complemento", "bebida"];
+        const container = $("#pkgBuilderContainer");
+        container.innerHTML = groups.map(g => {
+          const items = config.items.filter(i => i.category === g);
+          if (!items.length) return "";
+          return `
+            <div class="builder-group">
+              <div class="builder-group-title">${CAT_LABELS[g]}</div>
+              <div class="builder-list">
+                ${items.map(it => {
+                  const selected = pkgDraftIncludes.has(it.id);
+                  const qty = selected ? pkgDraftIncludes.get(it.id) : 1;
+                  return `
+                    <div class="builder-row ${selected ? "selected" : ""}" data-brow="${esc(it.id)}">
+                      <input type="checkbox" ${selected ? "checked" : ""} data-bcheck="${esc(it.id)}" />
+                      <div>
+                        <strong style="font-size:0.88rem;">${esc(it.name)}</strong>
+                        <span style="display:block; font-size:0.75rem; color:var(--cream-muted);">${money(it.extraPrice)} / ${esc(it.unit || "pza")}</span>
+                      </div>
+                      <div class="builder-qty" style="${selected ? "" : "opacity:0.35; pointer-events:none;"}">
+                        <span style="font-size:0.76rem; color:var(--cream-muted);">Cant.</span>
+                        <input type="number" min="1" max="99" value="${qty}" data-bqty="${esc(it.id)}" />
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        $$("[data-bcheck]", container).forEach(cb => cb.addEventListener("change", () => {
+          const id = cb.dataset.bcheck;
+          if (cb.checked) pkgDraftIncludes.set(id, 1);
+          else pkgDraftIncludes.delete(id);
+          renderPkgBuilder();
+        }));
+        $$("[data-bqty]", container).forEach(inp => inp.addEventListener("input", () => {
+          const id = inp.dataset.bqty;
+          const v = Math.max(1, Math.min(99, parseInt(inp.value, 10) || 1));
+          if (pkgDraftIncludes.has(id)) pkgDraftIncludes.set(id, v);
+          updatePkgValueSummary();
+        }));
+        updatePkgValueSummary();
+      }
+
+      function updatePkgValueSummary() {
+        const itemMap = new Map(config.items.map(i => [i.id, i]));
+        let sum = 0;
+        let count = 0;
+        pkgDraftIncludes.forEach((qty, id) => {
+          const it = itemMap.get(id);
+          if (it) { sum += (Number(it.extraPrice) || 0) * qty; count += 1; }
+        });
+        const sale = Number($("#pk_price").value) || 0;
+        const diff = sum - sale;
+        $("#pkgValueSummary").innerHTML = `
+          <span><strong>${count}</strong> producto${count !== 1 ? "s" : ""} incluidos · Valor individual: <strong>${money(sum)}</strong></span>
+          <span style="color:${diff > 0 ? "#CBE2A6" : "var(--amber-light)"}; font-weight:700;">
+            ${sale > 0 && diff > 0 ? `Ahorro real: ${money(diff)}` : `Precio paquete: ${money(sale)}`}
+          </span>
+        `;
+      }
+      $("#pk_price").addEventListener("input", updatePkgValueSummary);
+
+      function openPkgModal(id = null) {
+        editingPkgId = id;
+        const pkg = id ? config.packages.find(p => p.id === id) : null;
+        $("#pkgModalTitle").textContent = pkg ? `Editar: ${pkg.name}` : "Nuevo paquete";
+        $("#pk_name").value = pkg ? pkg.name : "";
+        $("#pk_cat").value = pkg ? (pkg.category || "Clásicos") : "Clásicos";
+        $("#pk_price").value = pkg ? pkg.price : 250;
+        $("#pk_compare").value = pkg && pkg.comparePrice ? pkg.comparePrice : "";
+        $("#pk_servings").value = pkg ? (pkg.servings || "") : "3–4 personas";
+        $("#pk_badge").value = pkg ? (pkg.badge || "") : "";
+        $("#pk_desc").value = pkg ? (pkg.description || "") : "";
+        $("#pk_notes").value = pkg ? (pkg.notes || "") : "";
+        $("#pk_active").checked = pkg ? pkg.active !== false : true;
+        $("#pk_featured").checked = pkg ? Boolean(pkg.featured) : false;
+        const imgUrl = pkg ? (pkg.image || "img/pollo-entero.jpg") : "img/pollo-entero.jpg";
+        $("#pk_image").value = imgUrl;
+
+        pkgDraftIncludes = new Map();
+        if (pkg && Array.isArray(pkg.includedItems)) {
+          pkg.includedItems.forEach(e => pkgDraftIncludes.set(e.itemId, Number(e.qty) || 1));
+        }
+        renderGalleryPicker(imgUrl);
+        renderPkgBuilder();
+        $("#pkgModal").classList.add("open");
+        $("#pkgModal").setAttribute("aria-hidden", "false");
+      }
+
+      function closePkgModal() {
+        $("#pkgModal").classList.remove("open");
+        $("#pkgModal").setAttribute("aria-hidden", "true");
+      }
+
+      /* Compress uploaded image to compact base64 JPEG so localStorage stays happy */
+      $("#pk_imageUpload").addEventListener("change", e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 720;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+            $("#pk_image").value = dataUrl;
+            showToast("Foto cargada y optimizada");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = "";
+      });
+      $("#pk_image").addEventListener("input", e => renderGalleryPicker(e.target.value));
+
+      $("#savePkgBtn").addEventListener("click", () => {
+        const name = $("#pk_name").value.trim();
+        if (!name) { alert("Escribe el nombre del paquete."); $("#pk_name").focus(); return; }
+        const includedItems = [];
+        pkgDraftIncludes.forEach((qty, itemId) => includedItems.push({ itemId, qty: Math.max(1, Number(qty) || 1) }));
+
+        const payload = {
+          id: editingPkgId || slug(name),
+          name,
+          category: $("#pk_cat").value.trim() || "Clásicos",
+          price: Math.max(0, Number($("#pk_price").value) || 0),
+          comparePrice: Number($("#pk_compare").value) || 0,
+          servings: $("#pk_servings").value.trim(),
+          badge: $("#pk_badge").value.trim(),
+          description: $("#pk_desc").value.trim(),
+          notes: $("#pk_notes").value.trim(),
+          active: $("#pk_active").checked,
+          featured: $("#pk_featured").checked,
+          image: $("#pk_image").value.trim() || "img/pollo-entero.jpg",
+          includedItems
+        };
+
+        if (editingPkgId) {
+          const i = config.packages.findIndex(p => p.id === editingPkgId);
+          if (i >= 0) config.packages[i] = payload;
+        } else {
+          config.packages.push(payload);
+        }
+        if (persistConfig(editingPkgId ? "✓ Paquete actualizado" : "✓ Nuevo paquete creado")) {
+          closePkgModal();
+        }
+      });
+
+      /* ITEM MODAL */
+      function openItemModal(id = null) {
+        editingItemId = id;
+        const it = id ? config.items.find(x => x.id === id) : null;
+        $("#itemModalTitle").textContent = it ? `Editar: ${it.name}` : "Nuevo producto / extra";
+        $("#it_name").value = it ? it.name : "";
+        $("#it_cat").value = it ? (it.category || "guarnicion") : "guarnicion";
+        $("#it_unit").value = it ? (it.unit || "orden") : "orden";
+        $("#it_price").value = it ? it.extraPrice : 35;
+        $("#it_desc").value = it ? (it.description || "") : "";
+        $("#it_sellExtra").checked = it ? it.sellAsExtra !== false : true;
+        $("#it_active").checked = it ? it.active !== false : true;
+        $("#itemModal").classList.add("open");
+        $("#itemModal").setAttribute("aria-hidden", "false");
+      }
+      function closeItemModal() {
+        $("#itemModal").classList.remove("open");
+        $("#itemModal").setAttribute("aria-hidden", "true");
+      }
+      $("#saveItemBtn").addEventListener("click", () => {
+        const name = $("#it_name").value.trim();
+        if (!name) { alert("Escribe el nombre del producto."); return; }
+        const payload = {
+          id: editingItemId || slug(name),
+          name,
+          category: $("#it_cat").value,
+          unit: $("#it_unit").value.trim() || "pza",
+          extraPrice: Math.max(0, Number($("#it_price").value) || 0),
+          description: $("#it_desc").value.trim(),
+          sellAsExtra: $("#it_sellExtra").checked,
+          active: $("#it_active").checked
+        };
+        if (editingItemId) {
+          const i = config.items.findIndex(x => x.id === editingItemId);
+          if (i >= 0) config.items[i] = payload;
+        } else {
+          config.items.push(payload);
+        }
+        if (persistConfig(editingItemId ? "✓ Producto actualizado" : "✓ Producto agregado")) {
+          closeItemModal();
+        }
+      });
+
+      /* Publish & Backup */
+      function exportJsonFile() {
+        const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "config.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("config.json descargado");
+      }
+      function refreshExportCode() {
+        $("#exportCodeBox").value = `const DEFAULT_CONFIG = ${JSON.stringify(config, null, 2)};`;
+      }
+
+      $("#exportJsonBtn").addEventListener("click", exportJsonFile);
+      $("#quickExportBtn").addEventListener("click", exportJsonFile);
+      $("#refreshCodeBtn").addEventListener("click", () => { refreshExportCode(); showToast("Vista actualizada"); });
+      $("#copyCodeBtn").addEventListener("click", async () => {
+        refreshExportCode();
+        try {
+          await navigator.clipboard.writeText($("#exportCodeBox").value);
+          showToast("Bloque DEFAULT_CONFIG copiado");
+        } catch (_) {
+          $("#exportCodeBox").select();
+          document.execCommand("copy");
+          showToast("Copiado");
+        }
+      });
+
+      $("#importJsonInput").addEventListener("change", e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.packages) || !Array.isArray(parsed.items)) {
+              throw new Error("Formato inválido");
+            }
+            config = mergeConfig(parsed);
+            persistConfig("✓ Respaldo importado correctamente");
+            refreshExportCode();
+            fillStoreForm();
+          } catch (_) {
+            alert("El archivo no es un respaldo config.json válido.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      $("#resetFactoryBtn").addEventListener("click", () => {
+        if (confirm("¿Seguro que deseas restaurar todos los paquetes, productos y datos a los valores iniciales?")) {
+          localStorage.removeItem(STORAGE_KEY);
+          config = clone(DEFAULT_CONFIG);
+          renderAll();
+          fillStoreForm();
+          refreshExportCode();
+          if (fbDocRef) pushConfigToFirebase(true);
+          showToast("Valores de fábrica restaurados");
+        }
+      });
+
+      $("#fbPushNowBtn")?.addEventListener("click", () => pushConfigToFirebase(false));
+      $("#fbPullNowBtn")?.addEventListener("click", () => pullConfigFromFirebase(true));
+
+      /* Event Wiring */
+      $("#newPkgBtn").addEventListener("click", () => openPkgModal());
+      $("#dashAddPkgBtn").addEventListener("click", () => { switchView("packages"); openPkgModal(); });
+      $("#newItemBtn").addEventListener("click", () => openItemModal());
+      $("#dashAddItemBtn").addEventListener("click", () => { switchView("items"); openItemModal(); });
+
+      $("#closePkgModal").addEventListener("click", closePkgModal);
+      $("#cancelPkgModal").addEventListener("click", closePkgModal);
+      $("#pkgModal").addEventListener("click", e => { if (e.target.id === "pkgModal") closePkgModal(); });
+
+      $("#closeItemModal").addEventListener("click", closeItemModal);
+      $("#cancelItemModal").addEventListener("click", closeItemModal);
+      $("#itemModal").addEventListener("click", e => { if (e.target.id === "itemModal") closeItemModal(); });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") { closePkgModal(); closeItemModal(); }
+      });
+
+      function renderAll() {
+        renderDashboard();
+        renderPackages();
+        renderItems();
+      }
+
+      renderAll();
+      fillStoreForm();
+      refreshExportCode();
+      if (document.readyState === "complete") initFirebaseAdmin();
+      else window.addEventListener("load", initFirebaseAdmin, { once: true });
+    })();
+  </script>
+  <!-- Firebase SDK (compat) para guardar paquetes y configuración en Firestore -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</body>
+</html>
