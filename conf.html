@@ -945,6 +945,9 @@
 
     <!-- Main Workspace -->
     <main class="main">
+      <!-- Alerta visible si Firebase no está sincronizando -->
+      <div id="fbAlertBanner" hidden style="margin-bottom:1.15rem; padding:0.9rem 1.1rem; border-radius:12px; background:rgba(217,83,79,0.14); border:1px solid rgba(217,83,79,0.48); color:#F9C2C0; font-size:0.86rem; line-height:1.45;"></div>
+
       <!-- DASHBOARD -->
       <section class="view active" id="view-dashboard">
         <div class="page-head">
@@ -1089,7 +1092,17 @@
             <div class="field full">
               <label for="st_weekTpl">Texto del cintillo ENTRE SEMANA (Lun–Sáb)</label>
               <input id="st_weekTpl" type="text" />
-              <small>Variables disponibles: <code>{inicio}</code>, <code>{fin}</code>, <code>{tiempo}</code></small>
+              <small>Variables disponibles: <code>{inicio}</code>, <code>{fin}</code>, <code>{corte}</code>, <code>{tiempo}</code></small>
+            </div>
+            <div class="field">
+              <label for="st_cutoffMins">Minutos de cierre anticipado de pedidos</label>
+              <input id="st_cutoffMins" type="number" min="0" max="240" step="15" />
+              <small>60 = no permite pedidos 1 hora antes del cierre (ej. cierra 9 PM, corte 8 PM).</small>
+            </div>
+            <div class="field full">
+              <label for="st_closedTpl">Texto del cintillo FUERA DE SERVICIO</label>
+              <input id="st_closedTpl" type="text" />
+              <small>Variables disponibles: <code>{inicio}</code>, <code>{fin}</code>, <code>{corte}</code>, <code>{tiempo}</code></small>
             </div>
             <div class="field full" id="bannerPreviewBox" style="padding:0.85rem 1rem; border-radius:var(--radius-sm); background:rgba(214,139,58,0.08); border:1px solid rgba(214,139,58,0.28); font-size:0.84rem; display:grid; gap:0.45rem;"></div>
             <div class="field">
@@ -1135,6 +1148,10 @@
             <div class="toggle-row">
               <label for="st_weekdayPickup">Entre semana: solo recolección en punto de entrega</label>
               <input id="st_weekdayPickup" type="checkbox" />
+            </div>
+            <div class="toggle-row">
+              <label for="st_enforceHours">Bloquear pedidos fuera de horario (con corte anticipado)</label>
+              <input id="st_enforceHours" type="checkbox" />
             </div>
             <div class="toggle-row">
               <label for="st_allowOrders">Habilitar carrito y pedidos en la web</label>
@@ -1331,6 +1348,11 @@
             <label for="it_desc">Descripción breve</label>
             <textarea id="it_desc" rows="2" placeholder="Describe cómo se prepara o qué lo hace especial..."></textarea>
           </div>
+          <div class="field full" id="it_flavorsField" hidden>
+            <label for="it_flavors">Sabores disponibles (separados por coma)</label>
+            <input id="it_flavors" type="text" placeholder="Ej. Coca-Cola, Sprite, Fanta Naranja, Sidral Mundet" />
+            <small>El cliente podrá elegir el sabor al agregar esta bebida al carrito.</small>
+          </div>
         </div>
         <div class="toggle-row">
           <label for="it_sellExtra">Ofrecer también como extra por separado en el menú</label>
@@ -1372,28 +1394,31 @@
           subtitle: "Pollos Asados al Carbón",
           tagline: "Brasa viva, receta de casa y el sabor que enamora a Actopan. Pollo marinado 24 horas y doradito al punto sobre carbón de mezquite.",
           city: "Actopan, Hidalgo",
-          address: "Capilla de la Cruz, Col. Benito Juárez, Actopan, Hidalgo",
-          addressNote: "No contamos con sucursal: domingos envío o recolección; entre semana solo recolección en este punto.",
+          address: "Prolongación Manuel Abasolo #306, Col. Benito Juárez, C.P. 42505, Actopan, Hidalgo",
+          addressNote: "No contamos con sucursal para la recolección.",
           phoneDisplay: "772 100 0000",
           whatsapp: "527721000000",
           scheduleMode: "auto",
           sundayStartTime: "11:30",
           sundayEndTime: "20:00",
-          sundayAnnouncementTpl: "Hoy prendemos el carbón desde las {inicio}",
-          weekdayAnnouncementTpl: "Hoy encendemos el carbón solo para tu pedido",
-          weekdayPickupOnly: true,
-          hours: "Domingos · 11:30 AM a 8:00 PM",
-          hoursClosed: "Entre semana: solo pedidos con recolección en Capilla de la Cruz, Col. Benito Juárez",
-          deliveryNote: "Domingos: envío a domicilio en Actopan o recolección · Entre semana: solo recolección",
+          cutoffMinutesBeforeClose: 60,
+          enforceHours: true,
+          sundayAnnouncementTpl: "Ya está encendido el carbón, haz tu pedido ahora.",
+          weekdayAnnouncementTpl: "Ya está encendido el carbón, haz tu pedido ahora.",
+          closedAnnouncementTpl: "En este momento estamos fuera de servicio · Podrás realizar tu pedido a partir de las {inicio}",
+          weekdayPickupOnly: false,
+          hours: "Todos los días · 11:30 AM a 8:00 PM",
+          hoursClosed: "No contamos con sucursal para la recolección.",
+          deliveryNote: "Servicio a domicilio todos los días ($35) o recolección en Prolongación Manuel Abasolo #306, Col. Benito Juárez, 42505",
           currencySymbol: "$",
           showAnnouncement: true,
           allowOrders: true,
-          deliveryFee: 25,
+          deliveryFee: 35,
           freeDeliveryMin: 400,
           minPrepTime: "45 min",
           instagram: "",
           facebook: "",
-          mapsUrl: "https://maps.google.com/?q=Capilla+de+la+Cruz+Col+Benito+Juarez+Actopan+Hidalgo",
+          mapsUrl: "https://maps.google.com/?q=Prolongacion+Manuel+Abasolo+306+Col+Benito+Juarez+42505+Actopan+Hidalgo",
           orderFooterNote: "¡Gracias por pedir en Pollos Asados Gaby! Enseguida confirmamos tu pedido (tiempo de asado: 45 min)."
         },
         items: [
@@ -1405,7 +1430,7 @@
           { id: "cebolla-asada", name: "Cebolla asada", category: "guarnicion", unit: "orden", extraPrice: 22, description: "Rodajas de cebolla blanca marcadas a la parrilla con sal y limón.", sellAsExtra: true, active: true },
           { id: "tortillas-mano", name: "Tortillas de maíz calientes", category: "complemento", unit: "docena", extraPrice: 24, description: "Suaves y listas para armar tacos bien servidos.", sellAsExtra: true, active: true },
           { id: "salsa-roja", name: "Salsa roja tatemada (molcajete)", category: "salsa", unit: "vaso", extraPrice: 18, description: "Jitomate asado y chile de árbol con el picosito sabroso.", sellAsExtra: true, active: true },
-          { id: "refresco-2l", name: "Refresco familiar 2 L", category: "bebida", unit: "botella", extraPrice: 48, description: "Bien frío para acompañar la comida en familia.", sellAsExtra: true, active: true }
+          { id: "refresco-2l", name: "Refresco familiar 2 L", category: "bebida", unit: "botella", extraPrice: 48, description: "Bien frío para acompañar la comida en familia.", flavors: ["Coca-Cola", "Sprite", "Fanta Naranja", "Sidral Mundet"], sellAsExtra: true, active: true }
         ],
         packages: [
           {
@@ -1541,12 +1566,38 @@
       let editingItemId = null;
       let pkgDraftIncludes = new Map();
 
+      function normalizeLegacyStore(store) {
+        const s = { ...store };
+        if (/capilla de la cruz/i.test(s.address || "")) {
+          s.address = "Prolongación Manuel Abasolo #306, Col. Benito Juárez, C.P. 42505, Actopan, Hidalgo";
+        }
+        if (/capilla\+de\+la\+cruz/i.test(s.mapsUrl || "")) {
+          s.mapsUrl = "https://maps.google.com/?q=Prolongacion+Manuel+Abasolo+306+Col+Benito+Juarez+42505+Actopan+Hidalgo";
+        }
+        if (/entre semana solo recolecci[oó]n/i.test(s.addressNote || "")) {
+          s.addressNote = "No contamos con sucursal para la recolección.";
+        }
+        if (/capilla de la cruz/i.test(s.hoursClosed || "")) {
+          s.hoursClosed = "No contamos con sucursal para la recolección.";
+        }
+        if (/entre semana:\s*solo recolecci[oó]n/i.test(s.deliveryNote || "")) {
+          s.deliveryNote = "Servicio a domicilio todos los días ($35) o recolección en Prolongación Manuel Abasolo #306, Col. Benito Juárez, 42505";
+        }
+        if (s.sundayAnnouncementTpl === "Hoy prendemos el carbón desde las {inicio}") {
+          s.sundayAnnouncementTpl = "Ya está encendido el carbón, haz tu pedido ahora.";
+        }
+        if (s.weekdayAnnouncementTpl === "Hoy encendemos el carbón solo para tu pedido") {
+          s.weekdayAnnouncementTpl = "Ya está encendido el carbón, haz tu pedido ahora.";
+        }
+        return s;
+      }
+
       function mergeConfig(raw) {
         if (!raw || typeof raw !== "object") return clone(DEFAULT_CONFIG);
         return {
           version: raw.version || 1,
           updatedAt: raw.updatedAt || new Date().toISOString(),
-          store: { ...DEFAULT_CONFIG.store, ...(raw.store || {}) },
+          store: normalizeLegacyStore({ ...DEFAULT_CONFIG.store, ...(raw.store || {}) }),
           items: Array.isArray(raw.items) ? raw.items : clone(DEFAULT_CONFIG.items),
           packages: Array.isArray(raw.packages) ? raw.packages : clone(DEFAULT_CONFIG.packages),
           imageGallery: Array.isArray(raw.imageGallery) ? raw.imageGallery : clone(DEFAULT_CONFIG.imageGallery)
@@ -1575,7 +1626,10 @@
       /* Opcional: escribe aquí los únicos correos autorizados (en minúsculas).
          Si se deja vacío [], podrá entrar únicamente el usuario que tú crees en
          Firebase Console -> Authentication -> Users. */
-      const ALLOWED_ADMIN_EMAILS = [];
+      const ALLOWED_ADMIN_EMAILS = [
+        "cortesavilafrancisco9@gmail.com",
+        "marbellamontiel82@gmail.com"
+      ];
 
       let fbDocRef = null;
       let fbAuth = null;
@@ -1628,35 +1682,68 @@
         $("#forgotPassBtn").hidden = false;
       }
 
-      function setFbStatus(shortText, detailText, isError = false) {
+      function setFbStatus(shortText, detailText, isError = false, isPending = false) {
         const s = $("#syncText");
-        if (s) s.textContent = shortText;
+        if (s) {
+          s.textContent = shortText;
+          s.style.color = isError ? "#F9B2B0" : isPending ? "#E8A656" : "#CBE2A6";
+        }
+        const dot = document.querySelector(".sync-dot");
+        if (dot) dot.style.background = isError ? "#D9534F" : isPending ? "#E8A656" : "#9CC760";
         const d = $("#fbStatusDetail");
         if (d) {
           d.textContent = detailText;
-          d.style.color = isError ? "#F9B2B0" : "#CBE2A6";
+          d.style.color = isError ? "#F9B2B0" : isPending ? "#E8A656" : "#CBE2A6";
+        }
+        const banner = $("#fbAlertBanner");
+        if (banner) {
+          if (isError) {
+            banner.hidden = false;
+            banner.innerHTML = `<strong>Atención — Los cambios NO se están guardando en la nube (otros teléfonos verán los datos por defecto):</strong><br>${esc(detailText)}`;
+          } else {
+            banner.hidden = true;
+            banner.textContent = "";
+          }
         }
       }
 
+      function formatFbError(err) {
+        const raw = (err && err.message) ? String(err.message) : String(err || "error desconocido");
+        if (/permission denied on the service/i.test(raw)) {
+          return "El servicio Cloud Firestore está deshabilitado o bloqueado en Google Cloud/Firebase (pollosgaby2027). Habilita Cloud Firestore API en Firebase Console → Firestore Database.";
+        }
+        if (err && err.code === "permission-denied") {
+          return "Las reglas de Firestore rechazaron el acceso. Verifica en Firebase Console → Firestore Database → Rules que allow read: if true y que tu correo coincida en allow write.";
+        }
+        if (err && err.code === "not-found") {
+          return "La base de datos Firestore aún no existe en pollosgaby2027. Créala en Firebase Console → Firestore Database → Crear base de datos.";
+        }
+        return raw;
+      }
+
       async function pushConfigToFirebase(silent = false) {
-        if (!fbDocRef) return false;
+        if (!fbDocRef) {
+          if (!silent) showToast("Firebase no está conectado");
+          return false;
+        }
         const serialized = JSON.stringify(config);
         if (serialized.length > 950000) {
           setFbStatus("Guardado local (muy pesado)", "El documento supera 950 KB (usa fotos más ligeras para subir a Firebase).", true);
-          if (!silent) showToast("Las fotos son muy pesadas para Firebase (máx. ~950 KB)");
+          showToast("Las fotos son muy pesadas para Firebase (máx. ~950 KB)");
           return false;
         }
         try {
-          setFbStatus("Guardando en Firebase...", "Subiendo cambios a la nube...");
+          setFbStatus("Guardando en Firebase...", "Subiendo cambios a la nube...", false, true);
           await fbDocRef.set(JSON.parse(serialized));
           const hhmm = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
-          setFbStatus(`Firebase · ${hhmm}`, `Sincronizado con Firebase a las ${hhmm}.`);
+          setFbStatus(`Firebase · ${hhmm}`, `Sincronizado con Firebase a las ${hhmm}. Todos los teléfonos verán estos precios y paquetes.`);
           if (!silent) showToast("Cambios guardados en Firebase");
           return true;
         } catch (err) {
           console.error("Error al guardar en Firebase:", err);
-          setFbStatus("Solo local (error Firebase)", `No se pudo escribir en Firebase: ${err.message || err}. Revisa las reglas de Firestore.`, true);
-          if (!silent) showToast("Guardado local; error al subir a Firebase");
+          const msg = formatFbError(err);
+          setFbStatus("ERROR Firebase (solo local)", msg, true);
+          showToast("Solo se guardó en esta PC — revisa el aviso de Firebase");
           return false;
         }
       }
@@ -1664,7 +1751,8 @@
       async function pullConfigFromFirebase(showFeedback = false) {
         if (!fbDocRef) return false;
         try {
-          const snap = await fbDocRef.get();
+          setFbStatus("Conectando con Firebase...", "Leyendo datos desde Firebase...", false, true);
+          const snap = await fbDocRef.get({ source: "server" });
           if (snap.exists) {
             const remote = snap.data();
             if (remote && Array.isArray(remote.packages) && Array.isArray(remote.items)) {
@@ -1678,13 +1766,14 @@
               return true;
             }
           }
-          setFbStatus("Firebase listo (sin datos)", "Aún no hay datos en Firebase. Pulsa 'Subir cambios a Firebase' o guarda un cambio.");
+          setFbStatus("Firebase vacío (solo local)", "Tus cambios actuales solo están en este navegador. Pulsa 'Subir cambios a Firebase' (en Publicar y respaldo) para que todos los teléfonos los vean.", false, true);
           if (showFeedback) showToast("Firebase aún no tiene datos guardados");
           return false;
         } catch (err) {
           console.error("Error al leer Firebase:", err);
-          setFbStatus("Solo local (sin conexión)", `No se pudo leer Firebase: ${err.message || err}`, true);
-          if (showFeedback) showToast("No se pudo conectar a Firebase");
+          const msg = formatFbError(err);
+          setFbStatus("ERROR Firebase (solo local)", msg, true);
+          if (showFeedback) showToast("Error al conectar con Firebase");
           return false;
         }
       }
@@ -1963,6 +2052,7 @@
                 <span class="item-price">${money(it.extraPrice)}</span>
               </div>
               <p>${esc(it.description || "Sin descripción")}</p>
+              ${Array.isArray(it.flavors) && it.flavors.length ? `<div style="font-size:0.77rem; color:var(--amber-light);"><strong>Sabores:</strong> ${it.flavors.map(esc).join(", ")}</div>` : ""}
               <div class="item-card-foot">
                 <span style="font-size:0.75rem; color:var(--cream-muted);">
                   Unidad: <strong>${esc(it.unit || "pza")}</strong> · En ${usedIn} paq.
@@ -2004,17 +2094,33 @@
       }
 
       function updateBannerPreview() {
-        const inicio = fmtTime12h($("#st_sunStart").value || "11:30");
-        const fin = fmtTime12h($("#st_sunEnd").value || "20:00");
+        const sTime = $("#st_sunStart").value || "11:30";
+        const eTime = $("#st_sunEnd").value || "20:00";
+        const [sh, sm] = sTime.split(":").map(Number);
+        const [eh, em] = eTime.split(":").map(Number);
+        const startMin = sh * 60 + sm;
+        const endMin = eh * 60 + em;
+        const cutoffOffset = Math.max(0, Number($("#st_cutoffMins").value) || 0);
+        const cutoffMin = ((endMin - cutoffOffset) % 1440 + 1440) % 1440;
+        const inicio = fmtTime12h(sTime);
+        const fin = fmtTime12h(eTime);
+        const corte = fmtTime12h(`${String(Math.floor(cutoffMin / 60)).padStart(2, "0")}:${String(cutoffMin % 60).padStart(2, "0")}`);
         const tiempo = $("#st_prep").value.trim() || "45 min";
-        const apply = t => String(t || "").replace(/\{inicio\}/gi, inicio).replace(/\{fin\}/gi, fin).replace(/\{tiempo\}/gi, tiempo);
+        const apply = t => String(t || "").replace(/\{inicio\}/gi, inicio).replace(/\{fin\}/gi, fin).replace(/\{corte\}/gi, corte).replace(/\{tiempo\}/gi, tiempo);
         const sunTxt = apply($("#st_sunTpl").value);
         const wkTxt = apply($("#st_weekTpl").value);
+        const clTxt = apply($("#st_closedTpl").value);
         const mode = $("#st_schedMode").value;
-        const activeIsSun = mode === "sunday" ? true : mode === "weekday" ? false : (new Date().getDay() === 0);
+        const now = new Date();
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+        const enforce = $("#st_enforceHours").checked;
+        const isClosedNow = enforce && (nowMin < startMin || nowMin >= (endMin - cutoffOffset));
+        const activeIsSun = mode === "sunday" ? true : mode === "weekday" ? false : (now.getDay() === 0);
         $("#bannerPreviewBox").innerHTML = `
-          <div><span class="chip ${activeIsSun ? "chip-ember" : "chip-dark"}">${activeIsSun ? "ACTIVO HOY · " : ""}Domingo</span> <span style="margin-left:0.35rem; color:var(--cream);">${esc(sunTxt)}</span></div>
-          <div><span class="chip ${!activeIsSun ? "chip-ember" : "chip-dark"}">${!activeIsSun ? "ACTIVO HOY · " : ""}Entre semana</span> <span style="margin-left:0.35rem; color:var(--cream);">${esc(wkTxt)}</span></div>
+          <div style="color:var(--cream-muted); font-size:0.78rem;">Horario: <strong>${inicio}</strong> a <strong>${fin}</strong> · Último pedido permitido: <strong style="color:var(--amber-light);">${corte}</strong></div>
+          <div><span class="chip ${(!isClosedNow && activeIsSun) ? "chip-ember" : "chip-dark"}">${(!isClosedNow && activeIsSun) ? "ACTIVO AHORA · " : ""}Domingo</span> <span style="margin-left:0.35rem; color:var(--cream);">${esc(sunTxt)}</span></div>
+          <div><span class="chip ${(!isClosedNow && !activeIsSun) ? "chip-ember" : "chip-dark"}">${(!isClosedNow && !activeIsSun) ? "ACTIVO AHORA · " : ""}Entre semana</span> <span style="margin-left:0.35rem; color:var(--cream);">${esc(wkTxt)}</span></div>
+          <div><span class="chip ${isClosedNow ? "chip-ember" : "chip-dark"}">${isClosedNow ? "ACTIVO AHORA · " : ""}Fuera de servicio</span> <span style="margin-left:0.35rem; color:var(--cream);">${esc(clTxt)}</span></div>
         `;
       }
 
@@ -2033,8 +2139,10 @@
         $("#st_schedMode").value = s.scheduleMode || "auto";
         $("#st_sunStart").value = s.sundayStartTime || "11:30";
         $("#st_sunEnd").value = s.sundayEndTime || "20:00";
+        $("#st_cutoffMins").value = s.cutoffMinutesBeforeClose ?? 60;
         $("#st_sunTpl").value = s.sundayAnnouncementTpl || DEFAULT_CONFIG.store.sundayAnnouncementTpl;
         $("#st_weekTpl").value = s.weekdayAnnouncementTpl || DEFAULT_CONFIG.store.weekdayAnnouncementTpl;
+        $("#st_closedTpl").value = s.closedAnnouncementTpl || DEFAULT_CONFIG.store.closedAnnouncementTpl;
         $("#st_hoursClosed").value = s.hoursClosed || "";
         $("#st_deliveryFee").value = s.deliveryFee ?? 0;
         $("#st_freeMin").value = s.freeDeliveryMin ?? 0;
@@ -2046,11 +2154,12 @@
         $("#st_orderFooter").value = s.orderFooterNote || "";
         $("#st_showAnnounce").checked = s.showAnnouncement !== false;
         $("#st_weekdayPickup").checked = s.weekdayPickupOnly !== false;
+        $("#st_enforceHours").checked = s.enforceHours !== false;
         $("#st_allowOrders").checked = s.allowOrders !== false;
         updateWaPreview();
         updateBannerPreview();
       }
-      ["st_schedMode", "st_sunStart", "st_sunEnd", "st_sunTpl", "st_weekTpl", "st_prep"].forEach(id => {
+      ["st_schedMode", "st_sunStart", "st_sunEnd", "st_cutoffMins", "st_sunTpl", "st_weekTpl", "st_closedTpl", "st_prep", "st_enforceHours"].forEach(id => {
         document.getElementById(id).addEventListener("input", updateBannerPreview);
         document.getElementById(id).addEventListener("change", updateBannerPreview);
       });
@@ -2077,8 +2186,11 @@
           scheduleMode: $("#st_schedMode").value,
           sundayStartTime: sunStart,
           sundayEndTime: sunEnd,
+          cutoffMinutesBeforeClose: Math.max(0, Number($("#st_cutoffMins").value) || 0),
+          enforceHours: $("#st_enforceHours").checked,
           sundayAnnouncementTpl: $("#st_sunTpl").value.trim(),
           weekdayAnnouncementTpl: $("#st_weekTpl").value.trim(),
+          closedAnnouncementTpl: $("#st_closedTpl").value.trim(),
           weekdayPickupOnly: $("#st_weekdayPickup").checked,
           hours: `Domingos · ${fmtTime12h(sunStart)} a ${fmtTime12h(sunEnd)}`,
           hoursClosed: $("#st_hoursClosed").value.trim(),
@@ -2268,6 +2380,12 @@
       });
 
       /* ITEM MODAL */
+      function toggleFlavorsField() {
+        const isDrink = $("#it_cat").value === "bebida";
+        $("#it_flavorsField").hidden = !isDrink;
+      }
+      $("#it_cat").addEventListener("change", toggleFlavorsField);
+
       function openItemModal(id = null) {
         editingItemId = id;
         const it = id ? config.items.find(x => x.id === id) : null;
@@ -2277,8 +2395,10 @@
         $("#it_unit").value = it ? (it.unit || "orden") : "orden";
         $("#it_price").value = it ? it.extraPrice : 35;
         $("#it_desc").value = it ? (it.description || "") : "";
+        $("#it_flavors").value = it && Array.isArray(it.flavors) ? it.flavors.join(", ") : "";
         $("#it_sellExtra").checked = it ? it.sellAsExtra !== false : true;
         $("#it_active").checked = it ? it.active !== false : true;
+        toggleFlavorsField();
         $("#itemModal").classList.add("open");
         $("#itemModal").setAttribute("aria-hidden", "false");
       }
@@ -2289,16 +2409,21 @@
       $("#saveItemBtn").addEventListener("click", () => {
         const name = $("#it_name").value.trim();
         if (!name) { alert("Escribe el nombre del producto."); return; }
+        const cat = $("#it_cat").value;
+        const flavorsRaw = cat === "bebida"
+          ? $("#it_flavors").value.split(",").map(s => s.trim()).filter(Boolean)
+          : [];
         const payload = {
           id: editingItemId || slug(name),
           name,
-          category: $("#it_cat").value,
+          category: cat,
           unit: $("#it_unit").value.trim() || "pza",
           extraPrice: Math.max(0, Number($("#it_price").value) || 0),
           description: $("#it_desc").value.trim(),
           sellAsExtra: $("#it_sellExtra").checked,
           active: $("#it_active").checked
         };
+        if (flavorsRaw.length) payload.flavors = flavorsRaw;
         if (editingItemId) {
           const i = config.items.findIndex(x => x.id === editingItemId);
           if (i >= 0) config.items[i] = payload;

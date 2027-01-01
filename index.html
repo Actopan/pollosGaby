@@ -2347,7 +2347,7 @@
 
         <div class="reveal">
           <span class="eyebrow left">Nuestro Secreto</span>
-          <h2 class="section-title">¿Por qué en Actopan piden <em>Pollos Gaby</em>?</h2>
+          <h2 class="section-title">Por qué en Actopan piden <em>Pollos Gaby</em></h2>
           <p class="section-lead">No es solo pollo asado, es paciencia frente a la parrilla, marinado con ingredientes frescos y el cariño de servir la comida como nos gusta comerla en familia.</p>
 
           <div class="pillars">
@@ -2476,7 +2476,7 @@
           <div class="loc-visual">
             <img src="img/logo-web.jpg" onerror="this.src='logo.jpeg'" alt="Emblema Pollos Asados Gaby" />
             <h3 id="locBrandName">Pollos Asados Gaby</h3>
-            <p>Orgullosamente en <strong>Actopan, Hidalgo</strong>. Solo envío a domicilio o recolección en <strong>Capilla de la Cruz, Col. Benito Juárez</strong>.</p>
+            <p>Orgullosamente en <strong>Actopan, Hidalgo</strong>. Servicio a domicilio todos los días o recolección en <strong>Prolongación Manuel Abasolo #306, Col. Benito Juárez, 42505</strong>. No contamos con sucursal para la recolección.</p>
             <div class="delivery-chip">Tiempo de asado: <span id="locPrepChip">60 min</span></div>
           </div>
         </div>
@@ -2572,6 +2572,19 @@
     </div>
   </div>
 
+  <!-- Modal selector de sabor para bebidas -->
+  <div class="overlay" id="flavorModalOverlay" aria-hidden="true">
+    <div class="modal" style="max-width:440px;" role="dialog" aria-modal="true" aria-labelledby="flavorModalTitle">
+      <button class="modal-close" id="closeFlavorModal" type="button" aria-label="Cerrar selector de sabor">✕</button>
+      <div class="modal-body" style="padding:1.45rem 1.4rem 1.3rem;">
+        <div style="font-family:var(--font-cond); font-size:0.78rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber-light);">Elige el sabor</div>
+        <h3 class="modal-title" id="flavorModalTitle" style="font-size:1.45rem; margin-bottom:0.2rem;"></h3>
+        <div id="flavorModalPrice" style="font-size:0.9rem; color:var(--cream-muted); margin-bottom:1rem;"></div>
+        <div id="flavorOptions" style="display:grid; gap:0.55rem;"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Cart Slide-Over Drawer -->
   <div class="drawer-overlay" id="cartOverlay" aria-hidden="true"></div>
   <aside class="drawer" id="cartDrawer" aria-label="Tu pedido" aria-hidden="true">
@@ -2624,28 +2637,31 @@
           subtitle: "Pollos Asados al Carbón",
           tagline: "Brasa viva, receta de casa y el sabor que enamora a Actopan. Pollo marinado 24 horas y doradito al punto sobre carbón de mezquite.",
           city: "Actopan, Hidalgo",
-          address: "Capilla de la Cruz, Col. Benito Juárez, Actopan, Hidalgo",
-          addressNote: "No contamos con sucursal: domingos envío o recolección; entre semana solo recolección en este punto.",
+          address: "Prolongación Manuel Abasolo #306, Col. Benito Juárez, C.P. 42505, Actopan, Hidalgo",
+          addressNote: "No contamos con sucursal para la recolección.",
           phoneDisplay: "772 100 0000",
           whatsapp: "527721000000",
           scheduleMode: "auto",
           sundayStartTime: "11:30",
           sundayEndTime: "20:00",
-          sundayAnnouncementTpl: "Hoy prendemos el carbón desde las {inicio}",
-          weekdayAnnouncementTpl: "Hoy encendemos el carbón solo para tu pedido",
-          weekdayPickupOnly: true,
-          hours: "Domingos · 11:30 AM a 8:00 PM",
-          hoursClosed: "Entre semana: solo pedidos con recolección en Capilla de la Cruz, Col. Benito Juárez",
-          deliveryNote: "Domingos: envío a domicilio en Actopan o recolección · Entre semana: solo recolección",
+          cutoffMinutesBeforeClose: 60,
+          enforceHours: true,
+          sundayAnnouncementTpl: "Ya está encendido el carbón, haz tu pedido ahora.",
+          weekdayAnnouncementTpl: "Ya está encendido el carbón, haz tu pedido ahora.",
+          closedAnnouncementTpl: "En este momento estamos fuera de servicio · Podrás realizar tu pedido a partir de las {inicio}",
+          weekdayPickupOnly: false,
+          hours: "Todos los días · 11:30 AM a 8:00 PM",
+          hoursClosed: "No contamos con sucursal para la recolección.",
+          deliveryNote: "Servicio a domicilio todos los días ($35) o recolección en Prolongación Manuel Abasolo #306, Col. Benito Juárez, 42505",
           currencySymbol: "$",
           showAnnouncement: true,
           allowOrders: true,
-          deliveryFee: 25,
+          deliveryFee: 35,
           freeDeliveryMin: 400,
           minPrepTime: "45 min",
           instagram: "",
           facebook: "",
-          mapsUrl: "https://maps.google.com/?q=Capilla+de+la+Cruz+Col+Benito+Juarez+Actopan+Hidalgo",
+          mapsUrl: "https://maps.google.com/?q=Prolongacion+Manuel+Abasolo+306+Col+Benito+Juarez+42505+Actopan+Hidalgo",
           orderFooterNote: "¡Gracias por pedir en Pollos Asados Gaby! Enseguida confirmamos tu pedido (tiempo de asado: 45 min)."
         },
         items: [
@@ -2657,7 +2673,7 @@
           { id: "cebolla-asada", name: "Cebolla asada", category: "guarnicion", unit: "orden", extraPrice: 22, description: "Rodajas de cebolla blanca marcadas a la parrilla con sal y limón.", sellAsExtra: true, active: true },
           { id: "tortillas-mano", name: "Tortillas de maíz calientes", category: "complemento", unit: "docena", extraPrice: 24, description: "Suaves y listas para armar tacos bien servidos.", sellAsExtra: true, active: true },
           { id: "salsa-roja", name: "Salsa roja tatemada (molcajete)", category: "salsa", unit: "vaso", extraPrice: 18, description: "Jitomate asado y chile de árbol con el picosito sabroso.", sellAsExtra: true, active: true },
-          { id: "refresco-2l", name: "Refresco familiar 2 L", category: "bebida", unit: "botella", extraPrice: 48, description: "Bien frío para acompañar la comida en familia.", sellAsExtra: true, active: true }
+          { id: "refresco-2l", name: "Refresco familiar 2 L", category: "bebida", unit: "botella", extraPrice: 48, description: "Bien frío para acompañar la comida en familia.", flavors: ["Coca-Cola", "Sprite", "Fanta Naranja", "Sidral Mundet"], sellAsExtra: true, active: true }
         ],
         packages: [
           {
@@ -2816,12 +2832,38 @@
         return JSON.parse(JSON.stringify(obj));
       }
 
+      function normalizeLegacyStore(store) {
+        const s = { ...store };
+        if (/capilla de la cruz/i.test(s.address || "")) {
+          s.address = "Prolongación Manuel Abasolo #306, Col. Benito Juárez, C.P. 42505, Actopan, Hidalgo";
+        }
+        if (/capilla\+de\+la\+cruz/i.test(s.mapsUrl || "")) {
+          s.mapsUrl = "https://maps.google.com/?q=Prolongacion+Manuel+Abasolo+306+Col+Benito+Juarez+42505+Actopan+Hidalgo";
+        }
+        if (/entre semana solo recolecci[oó]n/i.test(s.addressNote || "")) {
+          s.addressNote = "No contamos con sucursal para la recolección.";
+        }
+        if (/capilla de la cruz/i.test(s.hoursClosed || "")) {
+          s.hoursClosed = "No contamos con sucursal para la recolección.";
+        }
+        if (/entre semana:\s*solo recolecci[oó]n/i.test(s.deliveryNote || "")) {
+          s.deliveryNote = "Servicio a domicilio todos los días ($35) o recolección en Prolongación Manuel Abasolo #306, Col. Benito Juárez, 42505";
+        }
+        if (s.sundayAnnouncementTpl === "Hoy prendemos el carbón desde las {inicio}") {
+          s.sundayAnnouncementTpl = "Ya está encendido el carbón, haz tu pedido ahora.";
+        }
+        if (s.weekdayAnnouncementTpl === "Hoy encendemos el carbón solo para tu pedido") {
+          s.weekdayAnnouncementTpl = "Ya está encendido el carbón, haz tu pedido ahora.";
+        }
+        return s;
+      }
+
       function mergeConfig(raw) {
         if (!raw || typeof raw !== "object") return clone(DEFAULT_CONFIG);
         return {
           version: raw.version || 1,
           updatedAt: raw.updatedAt || DEFAULT_CONFIG.updatedAt,
-          store: { ...DEFAULT_CONFIG.store, ...(raw.store || {}) },
+          store: normalizeLegacyStore({ ...DEFAULT_CONFIG.store, ...(raw.store || {}) }),
           items: Array.isArray(raw.items) ? raw.items : clone(DEFAULT_CONFIG.items),
           packages: Array.isArray(raw.packages) ? raw.packages : clone(DEFAULT_CONFIG.packages),
           imageGallery: Array.isArray(raw.imageGallery) ? raw.imageGallery : clone(DEFAULT_CONFIG.imageGallery)
@@ -2920,23 +2962,56 @@
         return `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
       }
 
+      function timeToMinutes(hhmm, fallbackMin) {
+        if (!hhmm || !/^\d{1,2}:\d{2}$/.test(hhmm)) return fallbackMin;
+        const [h, m] = hhmm.split(":").map(Number);
+        return h * 60 + m;
+      }
+
+      function minutesToTime12h(totalMin) {
+        const norm = ((totalMin % 1440) + 1440) % 1440;
+        const hRaw = Math.floor(norm / 60);
+        const m = norm % 60;
+        const suffix = hRaw >= 12 ? "PM" : "AM";
+        const h12 = hRaw % 12 || 12;
+        return `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
+      }
+
       function resolveSchedule() {
         const s = config.store;
         const mode = s.scheduleMode || "auto";
-        const isSunday = mode === "sunday" ? true : mode === "weekday" ? false : (new Date().getDay() === 0);
-        const inicio = formatTime12h(s.sundayStartTime || "11:30");
-        const fin = formatTime12h(s.sundayEndTime || "20:00");
+        const now = new Date();
+        const isSunday = mode === "sunday" ? true : mode === "weekday" ? false : (now.getDay() === 0);
+        const startMin = timeToMinutes(s.sundayStartTime || "11:30", 11 * 60 + 30);
+        const endMin = timeToMinutes(s.sundayEndTime || "20:00", 20 * 60);
+        const cutoffOffset = Math.max(0, Number(s.cutoffMinutesBeforeClose ?? 60));
+        const cutoffMin = endMin - cutoffOffset;
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+
+        const inicio = minutesToTime12h(startMin);
+        const fin = minutesToTime12h(endMin);
+        const corte = minutesToTime12h(cutoffMin);
         const tiempo = s.minPrepTime || "45 min";
+
+        const enforce = s.enforceHours !== false;
+        const isOpenForOrders = !enforce || (nowMin >= startMin && nowMin < cutoffMin);
+        const closedReason = isOpenForOrders ? null : (nowMin < startMin ? "before" : "after");
+
         const applyTpl = tpl => String(tpl || "")
           .replace(/\{inicio\}/gi, inicio)
           .replace(/\{fin\}/gi, fin)
+          .replace(/\{corte\}/gi, corte)
           .replace(/\{tiempo\}/gi, tiempo);
-        const bannerText = isSunday
-          ? applyTpl(s.sundayAnnouncementTpl || "Hoy prendemos el carbón desde las {inicio}")
-          : applyTpl(s.weekdayAnnouncementTpl || "Hoy encendemos el carbón solo para tu pedido");
-        const hoursDisplay = `Domingos · ${inicio} a ${fin}`;
-        const pickupOnlyNow = !isSunday && s.weekdayPickupOnly !== false;
-        return { isSunday, inicio, fin, tiempo, bannerText, hoursDisplay, pickupOnlyNow };
+
+        const bannerText = !isOpenForOrders
+          ? applyTpl(s.closedAnnouncementTpl || "En este momento estamos fuera de servicio · Podrás realizar tu pedido a partir de las {inicio}")
+          : isSunday
+            ? applyTpl(s.sundayAnnouncementTpl || "Ya está encendido el carbón, haz tu pedido ahora.")
+            : applyTpl(s.weekdayAnnouncementTpl || "Ya está encendido el carbón, haz tu pedido ahora.");
+
+        const hoursDisplay = `Todos los días · ${inicio} a ${fin} (último pedido ${corte})`;
+        const pickupOnlyNow = !isSunday && Boolean(s.weekdayPickupOnly);
+        return { isSunday, inicio, fin, corte, tiempo, bannerText, hoursDisplay, pickupOnlyNow, isOpenForOrders, closedReason };
       }
 
       /* Ajusta el tamaño de letra del cintillo para que SIEMPRE quepa en 1 sola línea */
@@ -3098,7 +3173,9 @@
 
                 <div class="pkg-actions">
                   ${config.store.allowOrders !== false
-                    ? `<button type="button" class="btn btn-primary btn-sm" data-quick-add="${escapeHtml(pkg.id)}">Agregar al pedido</button>`
+                    ? (resolveSchedule().isOpenForOrders
+                        ? `<button type="button" class="btn btn-primary btn-sm" data-quick-add="${escapeHtml(pkg.id)}">Agregar al pedido</button>`
+                        : `<button type="button" class="btn btn-outline btn-sm" disabled style="opacity:0.5; cursor:not-allowed;">Fuera de horario</button>`)
                     : `<a class="btn btn-wa btn-sm" href="${buildWaUrl(`¡Hola! Quiero pedir el ${pkg.name} (${money(pkg.price)}).`)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>`
                   }
                   <button type="button" class="btn btn-ghost btn-sm" data-detail="${escapeHtml(pkg.id)}">Ver detalle</button>
@@ -3153,11 +3230,14 @@
                 <span class="extra-unit">/ ${escapeHtml(it.unit || "pza")}</span>
               </div>
               ${it.description ? `<p class="extra-desc">${escapeHtml(it.description)}</p>` : ""}
+              ${Array.isArray(it.flavors) && it.flavors.length ? `<p class="extra-desc" style="color:var(--amber-light); margin-top:0.28rem;">Sabores: ${it.flavors.map(escapeHtml).join(", ")}</p>` : ""}
             </div>
             <div class="extra-right">
               <span class="extra-price">${money(it.extraPrice)}</span>
               ${config.store.allowOrders !== false
-                ? `<button type="button" class="btn-add-mini" data-add-extra="${escapeHtml(it.id)}" aria-label="Agregar ${escapeHtml(it.name)}">+</button>`
+                ? (resolveSchedule().isOpenForOrders
+                    ? `<button type="button" class="btn-add-mini" data-add-extra="${escapeHtml(it.id)}" aria-label="Agregar ${escapeHtml(it.name)}">+</button>`
+                    : `<button type="button" class="btn-add-mini" disabled style="opacity:0.4; cursor:not-allowed;" title="Fuera de horario" aria-label="Fuera de horario">+</button>`)
                 : ""
               }
             </div>
@@ -3178,6 +3258,11 @@
       }
 
       function quickAddPackage(pkgId) {
+        const sched = resolveSchedule();
+        if (!sched.isOpenForOrders) {
+          showToast(`Fuera de servicio. Pedidos a partir de las ${sched.inicio}`);
+          return;
+        }
         const pkg = (config.packages || []).find(p => p.id === pkgId);
         if (!pkg) return;
         const key = `pkg:${pkg.id}`;
@@ -3202,10 +3287,14 @@
         showToast(`${pkg.name} agregado a tu pedido`);
       }
 
-      function quickAddExtra(itemId) {
-        const item = (config.items || []).find(i => i.id === itemId);
-        if (!item) return;
-        const key = `ext:${item.id}`;
+      function getItemFlavors(item) {
+        if (!item || !Array.isArray(item.flavors)) return [];
+        return item.flavors.map(f => String(f || "").trim()).filter(Boolean);
+      }
+
+      function addExtraWithFlavor(item, flavor) {
+        const key = flavor ? `ext:${item.id}|${flavor}` : `ext:${item.id}`;
+        const displayName = flavor ? `${item.name} (${flavor})` : item.name;
         const existing = cart.find(c => c.key === key);
         if (existing) {
           existing.qty += 1;
@@ -3214,7 +3303,8 @@
             key,
             type: "extra",
             refId: item.id,
-            name: item.name,
+            flavor: flavor || "",
+            name: displayName,
             unitPrice: Number(item.extraPrice) || 0,
             qty: 1,
             note: item.unit ? `(${item.unit})` : "",
@@ -3224,7 +3314,54 @@
         saveCart();
         updateCartUI();
         bumpBadge();
-        showToast(`✓ ${item.name} agregado`);
+        showToast(`${displayName} agregado a tu pedido`);
+      }
+
+      function openFlavorModal(item) {
+        const flavors = getItemFlavors(item);
+        const overlay = $("#flavorModalOverlay");
+        if (!overlay || !flavors.length) {
+          addExtraWithFlavor(item, "");
+          return;
+        }
+        $("#flavorModalTitle").textContent = item.name;
+        $("#flavorModalPrice").textContent = `${money(item.extraPrice)} / ${item.unit || "pza"}`;
+        $("#flavorOptions").innerHTML = flavors.map(fl => `
+          <button type="button" class="btn btn-ghost" data-pick-flavor="${escapeHtml(fl)}" style="width:100%; justify-content:space-between; min-height:46px; border-radius:12px;">
+            <span>${escapeHtml(fl)}</span>
+            <span style="color:var(--amber-light); font-size:0.84rem;">Elegir</span>
+          </button>
+        `).join("");
+        $$("[data-pick-flavor]", $("#flavorOptions")).forEach(btn => {
+          btn.addEventListener("click", () => {
+            closeFlavorModal();
+            addExtraWithFlavor(item, btn.dataset.pickFlavor);
+          });
+        });
+        overlay.classList.add("open");
+        overlay.setAttribute("aria-hidden", "false");
+      }
+
+      function closeFlavorModal() {
+        const overlay = $("#flavorModalOverlay");
+        if (!overlay) return;
+        overlay.classList.remove("open");
+        overlay.setAttribute("aria-hidden", "true");
+      }
+
+      function quickAddExtra(itemId) {
+        const sched = resolveSchedule();
+        if (!sched.isOpenForOrders) {
+          showToast(`Fuera de servicio. Pedidos a partir de las ${sched.inicio}`);
+          return;
+        }
+        const item = (config.items || []).find(i => i.id === itemId);
+        if (!item) return;
+        if (getItemFlavors(item).length > 0) {
+          openFlavorModal(item);
+          return;
+        }
+        addExtraWithFlavor(item, "");
       }
 
       function calcSubtotal() {
@@ -3371,14 +3508,18 @@
 
           foot.innerHTML = `
             <div class="sum-row"><span>Subtotal</span><span>${money(subtotal)}</span></div>
-            ${!hasPackage ? `
+            ${!sched.isOpenForOrders ? `
+              <div class="pkg-guard-note">
+                <span>En este momento estamos fuera de servicio. Podrás realizar tu pedido a partir de las ${escapeHtml(sched.inicio)}.</span>
+              </div>
+            ` : (!hasPackage ? `
               <div class="pkg-guard-note">
                 <span>Para continuar, agrega al menos un paquete al carbón.</span>
                 <button type="button" id="goAddPkgBtn">Ver paquetes</button>
               </div>
-            ` : ""}
-            <button type="button" class="btn btn-primary" id="continueToCheckoutBtn" ${!hasPackage ? 'disabled style="width:100%; opacity:0.45; cursor:not-allowed;"' : 'style="width:100%;"'}>
-              Todo listo, continuar
+            ` : "")}
+            <button type="button" class="btn btn-primary" id="continueToCheckoutBtn" ${(!hasPackage || !sched.isOpenForOrders) ? 'disabled style="width:100%; opacity:0.45; cursor:not-allowed;"' : 'style="width:100%;"'}>
+              ${sched.isOpenForOrders ? "Todo listo, continuar" : "Fuera de horario"}
             </button>
           `;
 
@@ -3402,6 +3543,12 @@
             if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
           });
           $("#continueToCheckoutBtn").addEventListener("click", () => {
+            const liveSched = resolveSchedule();
+            if (!liveSched.isOpenForOrders) {
+              showToast(`Fuera de servicio. Pedidos a partir de las ${liveSched.inicio}`);
+              updateCartUI();
+              return;
+            }
             if (!cart.some(c => c.type === "package")) {
               showToast("Agrega al menos un paquete para poder continuar");
               return;
@@ -3473,8 +3620,13 @@
           <div class="sum-row"><span>Subtotal</span><span>${money(subtotal)}</span></div>
           ${customer.mode === "delivery" ? `<div class="sum-row"><span>Envío</span><span>${fee === 0 ? "¡Gratis!" : money(fee)}</span></div>` : ""}
           <div class="sum-row total"><span>Total a pagar</span><span>${money(total)}</span></div>
-          <button type="button" class="btn btn-wa" id="sendWaOrderBtn" style="width:100%;">
-            Enviar pedido por WhatsApp
+          ${!sched.isOpenForOrders ? `
+            <div class="pkg-guard-note">
+              <span>En este momento estamos fuera de servicio. Podrás realizar tu pedido a partir de las ${escapeHtml(sched.inicio)}.</span>
+            </div>
+          ` : ""}
+          <button type="button" class="btn btn-wa" id="sendWaOrderBtn" ${!sched.isOpenForOrders ? 'disabled style="width:100%; opacity:0.45; cursor:not-allowed;"' : 'style="width:100%;"'}>
+            ${sched.isOpenForOrders ? "Enviar pedido por WhatsApp" : "Fuera de horario"}
           </button>
           <button style="display: none;" type="button" class="btn btn-ghost btn-sm" id="copyOrderBtn" style="width:100%;">Copiar resumen del pedido</button>
         `;
@@ -3496,6 +3648,12 @@
         $("#custNote", body)?.addEventListener("input", e => customer.note = e.target.value);
 
         $("#sendWaOrderBtn").addEventListener("click", () => {
+          const liveSched = resolveSchedule();
+          if (!liveSched.isOpenForOrders) {
+            showToast(`Fuera de servicio. Pedidos a partir de las ${liveSched.inicio}`);
+            updateCartUI();
+            return;
+          }
           if (!customer.name.trim()) {
             showToast("Por favor escribe a nombre de quién va el pedido");
             $("#custName", body)?.focus();
@@ -3718,25 +3876,43 @@
           : `<li style="color:var(--cream-muted);">Consulta los complementos incluidos por WhatsApp.</li>`;
 
         const extras = (config.items || []).filter(i => i.active !== false && i.sellAsExtra !== false);
-        $("#modalExtraOptions").innerHTML = extras.map(ex => `
-          <label class="modal-extra-opt">
-            <span style="display:flex; align-items:center; gap:0.5rem;">
-              <input type="checkbox" value="${escapeHtml(ex.id)}" />
-              <span>${escapeHtml(ex.name)}</span>
-            </span>
-            <span class="pr">+${money(ex.extraPrice)}</span>
-          </label>
-        `).join("");
+        $("#modalExtraOptions").innerHTML = extras.map(ex => {
+          const fls = getItemFlavors(ex);
+          return `
+            <div style="display:grid; gap:0.35rem;">
+              <label class="modal-extra-opt">
+                <span style="display:flex; align-items:center; gap:0.5rem;">
+                  <input type="checkbox" value="${escapeHtml(ex.id)}" />
+                  <span>${escapeHtml(ex.name)}</span>
+                </span>
+                <span class="pr">+${money(ex.extraPrice)}</span>
+              </label>
+              ${fls.length ? `
+                <select class="modal-flavor-sel" data-flavor-for="${escapeHtml(ex.id)}" hidden style="width:100%; padding:0.48rem 0.7rem; border-radius:8px; border:1px solid var(--border-strong); background:#100D0B; color:var(--cream); font-size:0.84rem;">
+                  ${fls.map(f => `<option value="${escapeHtml(f)}">Sabor: ${escapeHtml(f)}</option>`).join("")}
+                </select>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
 
         $$("input[type='checkbox']", $("#modalExtraOptions")).forEach(cb => {
           cb.addEventListener("change", () => {
             if (cb.checked) modalState.selectedExtras.add(cb.value);
             else modalState.selectedExtras.delete(cb.value);
+            const sel = $(`[data-flavor-for="${cb.value}"]`, $("#modalExtraOptions"));
+            if (sel) sel.hidden = !cb.checked;
             updateModalTotal();
           });
         });
 
         $("#modalQtyVal").textContent = "1";
+        const modalAdd = $("#modalAddBtn");
+        const modalSched = resolveSchedule();
+        modalAdd.disabled = !modalSched.isOpenForOrders;
+        modalAdd.textContent = modalSched.isOpenForOrders ? "Agregar al pedido" : "Fuera de horario";
+        modalAdd.style.opacity = modalSched.isOpenForOrders ? "" : "0.45";
+        modalAdd.style.cursor = modalSched.isOpenForOrders ? "" : "not-allowed";
         updateModalTotal();
 
         $("#pkgModalOverlay").classList.add("open");
@@ -3764,6 +3940,11 @@
       }
 
       function addFromModal() {
+        const sched = resolveSchedule();
+        if (!sched.isOpenForOrders) {
+          showToast(`Fuera de servicio. Pedidos a partir de las ${sched.inicio}`);
+          return;
+        }
         const pkg = (config.packages || []).find(p => p.id === modalState.pkgId);
         if (!pkg) return;
         const itemMap = getItemMap();
@@ -3772,12 +3953,14 @@
         modalState.selectedExtras.forEach(id => {
           const it = itemMap.get(id);
           if (it) {
-            chosenExtras.push({ id: it.id, name: it.name, price: Number(it.extraPrice) || 0 });
+            const sel = $(`[data-flavor-for="${id}"]`, $("#modalExtraOptions"));
+            const fl = sel && !sel.hidden ? sel.value : "";
+            chosenExtras.push({ id: it.id, flavor: fl, name: fl ? `${it.name} (${fl})` : it.name, price: Number(it.extraPrice) || 0 });
             extrasSum += Number(it.extraPrice) || 0;
           }
         });
         const note = $("#modalPkgCustomNote").value.trim();
-        const extrasKey = chosenExtras.map(e => e.id).sort().join(",");
+        const extrasKey = chosenExtras.map(e => e.flavor ? `${e.id}:${e.flavor}` : e.id).sort().join(",");
         const key = `pkg:${pkg.id}|${extrasKey}|${note}`;
         const existing = cart.find(c => c.key === key);
         if (existing) {
@@ -3828,6 +4011,8 @@
 
         $("#closePkgModal").addEventListener("click", closePkgModal);
         $("#pkgModalOverlay").addEventListener("click", e => { if (e.target.id === "pkgModalOverlay") closePkgModal(); });
+        $("#closeFlavorModal")?.addEventListener("click", closeFlavorModal);
+        $("#flavorModalOverlay")?.addEventListener("click", e => { if (e.target.id === "flavorModalOverlay") closeFlavorModal(); });
         $("#modalQtyMinus").addEventListener("click", () => {
           if (modalState.qty > 1) { modalState.qty -= 1; $("#modalQtyVal").textContent = modalState.qty; updateModalTotal(); }
         });
@@ -3848,7 +4033,7 @@
         $$(".m-nav-link").forEach(a => a.addEventListener("click", closeMNav));
 
         document.addEventListener("keydown", e => {
-          if (e.key === "Escape") { closePkgModal(); closeCart(); closeMNav(); }
+          if (e.key === "Escape") { closeFlavorModal(); closePkgModal(); closeCart(); closeMNav(); }
         });
 
         /* Intersection reveal */
@@ -3883,6 +4068,13 @@
       renderAll();
       setupUIEvents();
       tryFetchPublishedConfig();
+      /* Revisa cada minuto si cambió el horario o se llegó a 1 hora antes del cierre */
+      setInterval(() => {
+        renderStore();
+        renderPackages();
+        renderExtras();
+        if ($("#cartDrawer").classList.contains("open")) updateCartUI();
+      }, 60000);
 
       /* Sincronización en tiempo real con Firebase Cloud Firestore */
       function initFirebaseSync() {
@@ -3898,14 +4090,21 @@
         try {
           const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
           const db = firebase.firestore(app);
-          db.collection("pollosGaby").doc("config").onSnapshot(doc => {
-            if (!doc.exists) return;
+          const docRef = db.collection("pollosGaby").doc("config");
+          const applyRemote = (doc) => {
+            if (!doc || !doc.exists) return;
             const remote = doc.data();
             if (!remote || !Array.isArray(remote.packages) || !Array.isArray(remote.items)) return;
             config = mergeConfig(remote);
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (_) {}
             renderAll();
-          }, err => {
+          };
+          /* Lectura fresca desde servidor (evita caché vieja en teléfonos) */
+          docRef.get({ source: "server" }).then(applyRemote).catch(err => {
+            console.warn("Firebase lectura servidor no disponible:", err && err.message ? err.message : err);
+          });
+          /* Suscripción en tiempo real */
+          docRef.onSnapshot(applyRemote, err => {
             console.warn("Firebase lectura no disponible, usando copia local:", err && err.message ? err.message : err);
           });
         } catch (err) {
